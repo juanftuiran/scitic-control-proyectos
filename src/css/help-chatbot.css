@@ -5,8 +5,8 @@
 
 .scitic-chat-panel {
     position: fixed;
-    right: 24px;
-    bottom: 92px;
+    right: 18px;
+    bottom: 74px;
     width: min(420px, calc(100vw - 28px));
     height: min(600px, calc(100dvh - 120px));
     display: flex;
@@ -302,7 +302,7 @@
     .scitic-chat-panel {
         right: 10px;
         left: 10px;
-        bottom: 82px;
+        bottom: 68px;
         width: auto;
         height: min(74dvh, 580px);
     }

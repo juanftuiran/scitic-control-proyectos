@@ -32,6 +32,7 @@
     <script src="/src/theme/theme.js?v=22"></script>
     <script src="/src/theme/icons.js?v=22"></script>
     <script src="/src/js/help/help-data.js?v=22"></script>
+    <script src="/src/js/help/help-chat-launcher.js?v=23" defer></script>
 
     <style>
         /* Filtros de categoría en Hub */
@@ -400,42 +401,6 @@
             pointer-events: none;
         }
 
-        /* Botón flotante ligero del Chatbot (sin cargar motor hasta el clic) */
-        .help-chat-fab {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            z-index: 9999;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.82rem 1.25rem;
-            border-radius: 999px;
-            border: 1px solid var(--primary-border);
-            background: var(--primary);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 0 14px 32px -6px rgba(16, 185, 129, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        }
-        .help-chat-fab:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 18px 36px -6px rgba(16, 185, 129, 0.55);
-        }
-        .help-chat-fab:disabled {
-            opacity: 0.8;
-            cursor: wait;
-        }
-        @media (max-width: 540px) {
-            .help-chat-fab {
-                right: 14px;
-                bottom: 14px;
-                padding: 0.78rem 1.05rem;
-            }
-        }
-
         @supports (corner-shape: squircle) {
             .wiki-topic-btn, .wiki-sidebar, .wiki-article, .wiki-callout { corner-shape: squircle; }
         }
@@ -517,19 +482,6 @@
             <article class="wiki-article glass-panel" id="wikiArticleContent"></article>
         </section>
     </main>
-
-    <!-- BOTÓN FLOTANTE DE CHAT (CARGA DIFERIDA: CERO EJECUCIÓN HASTA QUE EL USUARIO HAGA CLIC) -->
-    <button
-        type="button"
-        id="btnOpenHelpChat"
-        class="help-chat-fab"
-        aria-expanded="false"
-        aria-controls="sciticHelpChatPanel"
-        onclick="openHelpChatbotLazy()"
-    >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span id="btnOpenHelpChatLabel">Asistente SCITIC</span>
-    </button>
 
     <script>
         const WIKI_GUIDES = Array.isArray(window.SCITIC_HELP_GUIDES) ? window.SCITIC_HELP_GUIDES : [];
@@ -792,73 +744,6 @@
 
             const empty = document.getElementById('wikiEmptyState');
             if (empty) empty.style.display = visibles === 0 ? 'block' : 'none';
-        }
-
-        // =================================================================
-        // CARGADOR DIFERIDO DEL CHATBOT (SOLO SE EJECUTA AL PULSAR EL BOTÓN)
-        // =================================================================
-        let helpChatAssetsPromise = null;
-
-        function loadScriptOnce(src) {
-            return new Promise((resolve, reject) => {
-                const s = document.createElement('script');
-                s.src = src;
-                s.async = false;
-                s.onload = resolve;
-                s.onerror = () => reject(new Error('No se pudo cargar ' + src));
-                document.body.appendChild(s);
-            });
-        }
-
-        function loadStylesheetOnce(href) {
-            return new Promise((resolve) => {
-                const link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = href;
-                link.onload = resolve;
-                link.onerror = resolve;
-                document.head.appendChild(link);
-            });
-        }
-
-        async function openHelpChatbotLazy(initialQuery) {
-            if (window.SCITICHelpChatbot) {
-                if (initialQuery) {
-                    window.SCITICHelpChatbot.open(initialQuery, currentArticleSlug);
-                } else {
-                    window.SCITICHelpChatbot.toggle(currentArticleSlug);
-                }
-                return;
-            }
-
-            const fab = document.getElementById('btnOpenHelpChat');
-            const label = document.getElementById('btnOpenHelpChatLabel');
-            const prevLabel = label ? label.textContent : 'Asistente SCITIC';
-            if (fab) fab.disabled = true;
-            if (label) label.textContent = 'Cargando asistente...';
-
-            try {
-                if (!helpChatAssetsPromise) {
-                    helpChatAssetsPromise = (async () => {
-                        await loadStylesheetOnce('/src/css/help-chatbot.css?v=22');
-                        await loadScriptOnce('/src/js/help/minisearch.min.js?v=22');
-                        await loadScriptOnce('/src/js/help/help-kb.js?v=22');
-                        await loadScriptOnce('/src/js/help/help-chatbot.js?v=22');
-                    })();
-                }
-                await helpChatAssetsPromise;
-
-                if (window.SCITICHelpChatbot) {
-                    window.SCITICHelpChatbot.open(initialQuery || '', currentArticleSlug);
-                }
-            } catch (err) {
-                helpChatAssetsPromise = null;
-                console.error(err);
-                alert('No se pudo abrir el asistente de ayuda en este momento.');
-            } finally {
-                if (fab) fab.disabled = false;
-                if (label) label.textContent = prevLabel;
-            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {

@@ -121,18 +121,76 @@
             .filter(r => Boolean(r.item));
     }
 
+    const MODULE_SUGGESTIONS = {
+        'horas': [
+            { label: '⏱️ ¿Cómo registrar horas paso a paso?', query: 'como registrar horas' },
+            { label: '🕐 Formato reloj (1:30) vs decimal (1.5)', query: 'horas en formato reloj' },
+            { label: '🏖️ Registrar vacaciones o incapacidades', query: 'como registro vacaciones o incapacidades' },
+            { label: '📊 ¿Qué significa Avance Histórico?', query: 'que es avance historico en horas' }
+        ],
+        'gastos': [
+            { label: '💵 Registrar gasto (Día Único vs. Rango)', query: 'como registrar gastos o viaticos' },
+            { label: '🧾 Cómo liquidar y sacar comprobante', query: 'como liquidar gastos y generar comprobante' },
+            { label: '💳 ¿Qué es Saldo a Favor?', query: 'que es saldo a favor' },
+            { label: '📋 Columnas de la tabla de Gastos', query: 'que significan las columnas de gastos' }
+        ],
+        'herramientas': [
+            { label: '🔧 Modos de Calculadora de Tubos RITEL', query: 'como funciona la calculadora de tubos' },
+            { label: '📡 Rango válido TDT Coaxial (47–70 dBµV)', query: 'rango valido de senal tdt' },
+            { label: '💡 ¿Qué es Caja NAP y Potencia Rx?', query: 'que es potencia rx dbm y caja nap' },
+            { label: '📋 Cómo clonar pisos en Obra TDT', query: 'como clonar pisos en informes de obra' }
+        ],
+        'calculadora-tubos': [
+            { label: '🏢 Escribir secuencia en Torre Atípica', query: 'como escribo torre atipica' },
+            { label: '🔢 ¿Qué es PAU Acumulado (SETI/SETS)?', query: 'que es pau acumulado' },
+            { label: '🟨 ¿Para qué sirve Tramo Extra SETI?', query: 'que es tramo extra seti' },
+            { label: '📦 ¿Cómo leer Bandejas Portacables?', query: 'como leer ancho bandeja seti y sets' }
+        ],
+        'loss-gen-app': [
+            { label: '📡 Rango 47–70 dBµV y colores', query: 'cual es el rango permitido de tdt' },
+            { label: '🔴 Pisos altos superan 70 dBµV', query: 'pisos superiores me dan mas de 70 dbuv' },
+            { label: '🔻 Pisos bajos caen debajo de 47 dBµV', query: 'pisos de abajo menores a 47 dbuv' },
+            { label: '🔌 ¿Qué es Derivación (dB) vs Paso (dB)?', query: 'diferencia entre derivacion y paso' }
+        ],
+        'loss-fiber-app': [
+            { label: '💡 Rango Micro-Nodo (-15 a +4 dBm)', query: 'cual es el rango valido en fibra optica' },
+            { label: '🏘️ Cómo escribir Casas / Lotes en NAP', query: 'como escribo casas en una caja nap' },
+            { label: '⚖️ ¿Qué significa Desbalance en Fibra?', query: 'que es desbalance en fibra optica' },
+            { label: '🔴 Corregir casa Fuera de Rango', query: 'como corrijo fuera de rango en fibra' }
+        ],
+        'informes-obra': [
+            { label: '📋 Clonar pisos sin cambiar el Estado', query: 'como clonar pisos sin cambiar estado' },
+            { label: '🚫 ¿Para qué sirve "No Aplica"?', query: 'que hace el estado no aplica' },
+            { label: '📑 Orden de las 5 pestañas de Obra', query: 'como usar informes de obra tdt' },
+            { label: '🏷️ ¿Qué son Cargas y Etiquetas?', query: 'que son cargas en informes de obra' }
+        ],
+        'glosario': [
+            { label: '📖 ¿Qué es PAU, SETI, SETS y SETU?', query: 'diferencia entre seti sets y setu' },
+            { label: '📊 Diferencia entre dBµV y dBm', query: 'diferencia entre dbuv y dbm' },
+            { label: '🔌 Derivador vs Splitter vs Carga 75Ω', query: 'diferencia entre derivador y splitter' },
+            { label: '🌐 ¿Qué hay en Sitios de Interés?', query: 'que hay en sitios de interes' }
+        ],
+        'primeros-pasos': [
+            { label: '🔐 Roles: Admin, Moderador, Colaborador', query: 'diferencia entre administrador moderador colaborador' },
+            { label: '🧭 Navegar entre Horas, Gastos y Tools', query: 'como volver al inicio' },
+            { label: '🌓 Cambiar Modo Oscuro / Claro', query: 'como pongo modo claro' },
+            { label: '🛡️ ¿Qué muestra la tabla Auditoría?', query: 'que es la auditoria' }
+        ]
+    };
+
     function getContextGreeting(slug) {
         const map = {
-            'horas': 'Veo que estás leyendo la guía del <b>Módulo de Horas</b>. Puedo explicarte cómo ingresar formato reloj, novedades por rango o qué significa cada columna.',
-            'gastos': 'Veo que estás en la guía de <b>Gastos y Liquidaciones</b>. Pregúntame cómo liquidar, aplicar saldos a favor o registrar viáticos por rango.',
-            'calculadora-tubos': 'Veo que estás en la <b>Calculadora de Tubos RITEL</b>. Puedo ayudarte con secuencias atípicas, PAU acumulado, Directo SETI o bandejas.',
-            'loss-gen-app': 'Veo que estás en la <b>Calculadora TDT Coaxial</b>. Pregúntame por niveles 47–70 dBµV, derivadores, paso, RG-11 o amplificadores.',
-            'loss-fiber-app': 'Veo que estás en la <b>Calculadora de Fibra Óptica</b>. Puedo explicarte Cajas NAP, Potencia Rx (-15 a +4 dBm) o desbalance.',
-            'informes-obra': 'Veo que estás en <b>Registro de Instalación TDT (Obra)</b>. Pregúntame cómo clonar pisos sin cambiar el estado o usar "No Aplica".',
-            'primeros-pasos': 'Veo que estás en <b>Primeros Pasos y Roles</b>. Puedo aclarar permisos de Administrador, Moderador, Colaborador y Auditoría.',
-            'glosario': 'Veo que estás en el <b>Glosario Técnico</b>. Escribe cualquier sigla (PAU, SETI, SETS, dBµV, dBm, NAP, CNC) y te la explico en palabras simples.'
+            'horas': 'Estás en el <b>Módulo de Horas</b>. Elige una pregunta frecuente o escribe tu duda:',
+            'gastos': 'Estás en el <b>Módulo de Gastos</b>. Elige una pregunta frecuente o escribe tu duda:',
+            'herramientas': 'Estás en <b>Herramientas de Ingeniería</b>. ¿Sobre cuál calculadora necesitas ayuda?',
+            'calculadora-tubos': 'Estás en la <b>Calculadora de Tubos RITEL</b>. Preguntas frecuentes de este módulo:',
+            'loss-gen-app': 'Estás en la <b>Calculadora TDT Coaxial</b>. Preguntas frecuentes de este módulo:',
+            'loss-fiber-app': 'Estás en la <b>Calculadora de Fibra Óptica</b>. Preguntas frecuentes de este módulo:',
+            'informes-obra': 'Estás en <b>Registro de Instalación TDT (Obra)</b>. Preguntas frecuentes de este módulo:',
+            'primeros-pasos': 'Estás en el <b>Inicio / Selector de Módulos</b>. ¿En qué te ayudo hoy?',
+            'glosario': 'Estás en el <b>Glosario / Sitios de Interés</b>. Escribe cualquier sigla o elige un tema:'
         };
-        return map[slug] || '¡Hola! Soy el <b>Asistente SCITIC</b>. Pregúntame con tus propias palabras sobre cualquier módulo, columna de tabla, cálculo o término técnico.';
+        return map[slug] || '¡Hola! Soy el <b>Asistente Virtual SCITIC</b>. Pregúntame sobre cualquier módulo, columna de tabla o término técnico:';
     }
 
     function createPanelDOM() {
@@ -149,7 +207,7 @@
             <header class="scitic-chat-header">
                 <div class="scitic-chat-brand">
                     <div class="scitic-chat-avatar" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="12" width="3" height="5" rx="1.5"/><rect x="18.5" y="12" width="3" height="5" rx="1.5"/><circle cx="12" cy="10.5" r="3.2"/><path d="M7.5 19.5a4.8 4.8 0 0 1 9 0"/></svg>
                     </div>
                     <div class="scitic-chat-title-wrap">
                         <h3>Asistente SCITIC</h3>
@@ -242,10 +300,12 @@
     function renderWelcome() {
         if (!messagesEl) return;
         messagesEl.innerHTML = '';
-        const topics = Array.isArray(window.SCITIC_HELP_CHAT_TOPICS) ? window.SCITIC_HELP_CHAT_TOPICS : [];
+        const moduleChips = MODULE_SUGGESTIONS[currentContextSlug];
+        const fallbackTopics = Array.isArray(window.SCITIC_HELP_CHAT_TOPICS) ? window.SCITIC_HELP_CHAT_TOPICS : [];
+        const chips = moduleChips || fallbackTopics;
         appendBotHtml(
-            `${getContextGreeting(currentContextSlug)}<br><br>Elige un tema rápido o escribe tu pregunta abajo:`,
-            topics
+            `${getContextGreeting(currentContextSlug)}`,
+            chips
         );
     }
 
@@ -305,10 +365,15 @@
     }
 
     function open(initialQuery, contextSlug) {
+        const contextChanged = contextSlug !== undefined && contextSlug !== currentContextSlug;
         if (contextSlug !== undefined) {
             currentContextSlug = contextSlug;
         }
         init({ contextSlug: currentContextSlug });
+
+        if (contextChanged && !initialQuery) {
+            renderWelcome();
+        }
 
         isOpen = true;
         panelEl.classList.add('is-open');
