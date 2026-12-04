@@ -312,6 +312,43 @@
     transform: translateY(-1px);
 }
 
+/* Indicador de "pensando / escribiendo" */
+.scitic-chat-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 15px !important;
+    min-height: 38px;
+}
+
+.scitic-chat-typing-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary, #10b981);
+    opacity: 0.55;
+    animation: sciticTypingBounce 1.15s infinite ease-in-out both;
+}
+
+.scitic-chat-typing-dot:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.scitic-chat-typing-dot:nth-child(3) {
+    animation-delay: 0.32s;
+}
+
+@keyframes sciticTypingBounce {
+    0%, 80%, 100% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0.45;
+    }
+    40% {
+        transform: translateY(-5px) scale(1.08);
+        opacity: 1;
+    }
+}
+
 @media (max-width: 540px) {
     .scitic-chat-panel {
         right: 10px;

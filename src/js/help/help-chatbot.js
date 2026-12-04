@@ -17,6 +17,7 @@
     let isOpen = false;
     let initialized = false;
     let currentContextSlug = null;
+    let pendingReplyTimer = null;
 
     const STOPWORDS = new Set([
         'de', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'y', 'o',
@@ -298,6 +299,10 @@
     }
 
     function renderWelcome() {
+        if (pendingReplyTimer) {
+            clearTimeout(pendingReplyTimer);
+            pendingReplyTimer = null;
+        }
         if (!messagesEl) return;
         messagesEl.innerHTML = '';
         const moduleChips = MODULE_SUGGESTIONS[currentContextSlug];
@@ -318,40 +323,73 @@
         `;
     }
 
-    function handleUserQuestion(query) {
-        appendUserBubble(query);
-
-        const matches = searchKB(query);
-        if (!matches.length) {
-            const topics = (window.SCITIC_HELP_CHAT_TOPICS || []).slice(0, 5);
-            appendBotHtml(
-                `No encontré una coincidencia exacta para <b>"${escapeHtml(query)}"</b>. Intenta usar palabras clave más simples (ej. <i>horas</i>, <i>viáticos</i>, <i>PAU</i>, <i>70 dBµV</i>, <i>NAP</i>, <i>clonar</i>) o elige uno de estos temas:`,
-                topics
-            );
-            return;
-        }
-
-        const top = matches[0].item;
-        const related = matches.slice(1, 3).map(m => m.item);
-        const suggestions = [];
-
-        if (Array.isArray(top.sugerencias)) {
-            top.sugerencias.forEach(s => suggestions.push({ label: s, query: s }));
-        }
-        related.forEach(rel => {
-            if (!suggestions.some(s => s.query === rel.titulo)) {
-                suggestions.push({ label: rel.titulo, query: rel.titulo });
-            }
-        });
-
-        const html = `
-            <span class="scitic-chat-badge">${escapeHtml(top.categoria)}</span>
-            <span class="scitic-chat-answer-title">${escapeHtml(top.titulo)}</span>
-            <div>${top.respuesta}</div>
-            ${formatLinksHtml(top.links)}
+    function appendTypingBubble() {
+        const wrap = document.createElement('div');
+        wrap.className = 'scitic-chat-msg is-bot';
+        wrap.innerHTML = `
+            <div class="scitic-chat-bubble scitic-chat-typing" aria-label="Asistente pensando">
+                <span class="scitic-chat-typing-dot"></span>
+                <span class="scitic-chat-typing-dot"></span>
+                <span class="scitic-chat-typing-dot"></span>
+            </div>
         `;
+        messagesEl.appendChild(wrap);
+        scrollToBottom();
+        return wrap;
+    }
 
-        appendBotHtml(html, suggestions.slice(0, 4));
+    function handleUserQuestion(query) {
+        if (pendingReplyTimer) {
+            clearTimeout(pendingReplyTimer);
+            pendingReplyTimer = null;
+        }
+        const existingTyping = messagesEl ? messagesEl.querySelector('.scitic-chat-typing') : null;
+        if (existingTyping && existingTyping.parentElement) {
+            existingTyping.parentElement.remove();
+        }
+
+        appendUserBubble(query);
+        const typingEl = appendTypingBubble();
+
+        const delayMs = 480 + Math.floor(Math.random() * 220);
+        pendingReplyTimer = setTimeout(function () {
+            pendingReplyTimer = null;
+            if (typingEl && typingEl.parentNode) {
+                typingEl.parentNode.removeChild(typingEl);
+            }
+
+            const matches = searchKB(query);
+            if (!matches.length) {
+                const topics = (window.SCITIC_HELP_CHAT_TOPICS || []).slice(0, 5);
+                appendBotHtml(
+                    `No encontré una coincidencia exacta para <b>"${escapeHtml(query)}"</b>. Intenta usar palabras clave más simples (ej. <i>horas</i>, <i>viáticos</i>, <i>PAU</i>, <i>70 dBµV</i>, <i>NAP</i>, <i>clonar</i>) o elige uno de estos temas:`,
+                    topics
+                );
+                return;
+            }
+
+            const top = matches[0].item;
+            const related = matches.slice(1, 3).map(m => m.item);
+            const suggestions = [];
+
+            if (Array.isArray(top.sugerencias)) {
+                top.sugerencias.forEach(s => suggestions.push({ label: s, query: s }));
+            }
+            related.forEach(rel => {
+                if (!suggestions.some(s => s.query === rel.titulo)) {
+                    suggestions.push({ label: rel.titulo, query: rel.titulo });
+                }
+            });
+
+            const html = `
+                <span class="scitic-chat-badge">${escapeHtml(top.categoria)}</span>
+                <span class="scitic-chat-answer-title">${escapeHtml(top.titulo)}</span>
+                <div>${top.respuesta}</div>
+                ${formatLinksHtml(top.links)}
+            `;
+
+            appendBotHtml(html, suggestions.slice(0, 4));
+        }, delayMs);
     }
 
     function init(options) {
