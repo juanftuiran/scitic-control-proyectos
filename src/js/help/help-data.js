@@ -1060,6 +1060,199 @@
         },
 
         {
+            slug: 'guia-ritel',
+            titulo: 'Guía Completa Norma RITEL (Res. CRC 7930 de 2025)',
+            categoria: 'Normativa • Dimensiones & Fórmulas',
+            grupo: 'Referencia',
+            appUrl: '/sitios',
+            appLabel: 'Ver PDFs Oficiales en Sitios',
+            icon: 'layers',
+            color: '#f97316',
+            descripcion: 'Manual práctico de la norma RITEL 2025 en lenguaje simple: dimensiones de gabinetes de piso, PAU, cuartos SETI/SETS/SETU, cámaras, fórmulas de tuberías/bandejas y parámetros TDT.',
+            keywords: 'ritel 7930 2025 6771 2022 dimensiones gabinete piso 8 pau caja pau seti sets setu camara entrada enlace canalizacion externa formula tubos bandejas tdt tomas ber mer dbuv certificacion onac',
+            proposito: 'Resume en un solo lugar las reglas, medidas mínimas, fórmulas matemáticas y exigencias de Televisión Digital Terrestre (TDT) de la Resolución CRC 7930 de 2025 (que actualiza el RITEL para proyectos que inicien/radiquen licencia o preventa desde el 1 de julio de 2026).',
+            pasos: [
+                '<strong>1. Punto de entrada (Cámara de Entrada → Canalización Externa):</strong> Los operadores de internet/TV ingresan por la cámara exterior del andén y viajan por tubos de 3" hasta el cuarto técnico.',
+                '<strong>2. Cuartos de Equipos (SETI, SETS o SETU):</strong> En el SETI (abajo) llegan los operadores alámbricos; en el SETS (cubierta) van los equipos de antena y cabecera TDT; en conjuntos de casas puede usarse un salón único (SETU).',
+                '<strong>3. Canalización de Distribución (Buitrón):</strong> Sube y baja entre el SETI, los <strong>Gabinetes de Piso</strong> y el SETS mediante tubos (máx. 2") o bandejas portacables (alto máx. 8 cm).',
+                '<strong>4. Gabinete de Piso → Canalización de Dispersión → Caja de PAU:</strong> En cada piso hay un gabinete cerrado con llave y tomacorriente de 15 A; de ahí salen mínimo <strong>2 tubos de ¾"</strong> hacia la <strong>Caja de PAU</strong> dentro de cada vivienda.',
+                '<strong>5. Red Interna de Usuario y TDT:</strong> Desde la Caja de PAU salen los ductos hacia las <strong>Cajas de Toma de Usuario</strong> (incluyendo las tomas TDT con señal entre <strong>47 y 70 dBµV</strong>).',
+                '<strong>6. Certificación Plena ONAC:</strong> Para entregar el inmueble se requieren Formatos 1, 2, 3 y 4 + Informe de Site Survey.'
+            ],
+            tablas: [
+                {
+                    titulo: 'Tabla 1: Dimensiones Mínimas de Gabinetes de Piso, Cajas PAU, Tomas y Cámaras',
+                    descripcion: 'Medidas internas mínimas exigidas por la Resolución CRC 7930 de 2025 (en milímetros).',
+                    columnas: [
+                        {
+                            campo: 'Gabinete de Piso (Hasta 4 PAUs)',
+                            queEs: 'Armario en pasillo de piso que conecta la vertical con hasta 4 viviendas.',
+                            ejemplo: '500 × 700 × 200 mm (Ancho × Alto × Prof.)',
+                            comoLeer: 'Debe llevar puerta con llave y tomacorriente doble mínimo de 15 A. Si el muro no da 20 cm, se apoya en pedestal de 10 o 15 cm.'
+                        },
+                        {
+                            campo: 'Gabinete de Piso (5 a 8 PAUs)',
+                            queEs: 'Armario para pisos con 5, 6, 7 u 8 apartamentos/PAUs.',
+                            ejemplo: '550 × 1000 × 200 mm (Ancho × Alto × Prof.)',
+                            comoLeer: 'Es la medida exacta exigida para un piso de 8 PAUs. Si hay más de 8 PAUs, se instalan varios gabinetes o uno único cuya área (Ancho × Alto) sea ≥ a la suma.'
+                        },
+                        {
+                            campo: 'Gabinete en Edificios > 20 Pisos / Complementario TDT',
+                            queEs: 'Gabinete de nivel para torres altas (>20 pisos) y caja aparte para amplificadores TDT.',
+                            ejemplo: '>20 pisos: 550 × 2000 × 200 mm | Amplif. TDT: 450 × 450 × 150 mm',
+                            comoLeer: 'Está prohibido meter amplificadores TDT dentro del gabinete de piso: deben ir en gabinete complementario al lado.'
+                        },
+                        {
+                            campo: 'Caja de PAU (Sin / Con Tomacorriente Interno)',
+                            queEs: 'Caja central dentro de cada vivienda donde entra la dispersión y sale la red interna.',
+                            ejemplo: '300 × 300 × 60 mm (o 300 × 500 × 60 mm con toma interna)',
+                            comoLeer: 'Se instala entre 200 mm y 2300 mm del suelo, con tomacorriente doble a máximo 500 mm. En uso mixto sin divisiones: 1 PAU cada 100 m².'
+                        },
+                        {
+                            campo: 'Cajas de Toma de Usuario y Cajas de Paso',
+                            queEs: 'Cajas empotradas para tomas TV/Datos y cajas de paso en tramos rectos.',
+                            ejemplo: 'Toma metálica: 101×101×47,6 mm | No metálica: 97×97×41 mm | Paso: ≥100×100 mm',
+                            comoLeer: 'Las cajas de paso solo se instalan en tramos rectos (nunca reemplazan curvas). Cada caja de toma lleva enchufe a máx. 500 mm.'
+                        },
+                        {
+                            campo: 'Cámara de Entrada y Cámara de Enlace',
+                            queEs: 'Cámaras subterráneas para ingreso de operadores y empalme de ductos (prohibido meter equipos o reservas).',
+                            ejemplo: 'Entrada peatonal: 600×600×500 mm | Vehicular: 800×1200×1200 mm | Enlace doble giro: 800×600×500 mm',
+                            comoLeer: 'Llevan drenaje mínimo de 20×20 cm, marco metálico y placa de identificación de 100×50 mm.'
+                        }
+                    ]
+                },
+                {
+                    titulo: 'Tabla 2: Dimensiones de Salones de Equipos (SETI, SETS y SETU) y Canalización Externa',
+                    descripcion: 'Medidas mínimas según la cantidad total de cajas de PAU del proyecto (Tablas 1, 2 y 3 de Res. 7930/2025).',
+                    columnas: [
+                        {
+                            campo: 'SETI y SETS (Hasta 60 PAUs)',
+                            queEs: 'Salón o gabinete inferior (operadores cableados) y superior (TDT/inalámbricos).',
+                            ejemplo: '2000 × 1000 × 500 mm (Alto × Ancho × Prof.)',
+                            comoLeer: 'Igual dimensión si es cuarto o gabinete. Puerta metálica mín. 900×2000 mm abriendo hacia afuera con persiana.'
+                        },
+                        {
+                            campo: 'SETI y SETS (61 a 90 PAUs / > 90 PAUs)',
+                            queEs: 'Salones para edificios medianos y grandes.',
+                            ejemplo: '61–90 PAU: 2000×1500×500 mm | >90 PAU: 2000×2000×500 mm',
+                            comoLeer: 'En salones de 2000×1500 mm se permiten puertas de 2 alas de 750 mm c/u. Distancia mín. 2 m de transformadores, ascensores o AA.'
+                        },
+                        {
+                            campo: 'SETU — Salón Único (Hasta 60 / 61–120 / >120 PAUs)',
+                            queEs: 'Salón único sobre nivel del suelo (típico de conjuntos de casas o proyectos unificados).',
+                            ejemplo: '≤60: 2000×1500×1000 | 61–120: 2000×2000×1000 | >120: 2000×2500×1000 mm',
+                            comoLeer: 'Requiere mín. 4 tomacorrientes 15 A con polo a tierra (SETI: mín. 2; SETS: mín. 2 adicionales para cabecera), 300 lux y escalerilla ≥10 cm.'
+                        },
+                        {
+                            campo: 'Canalización Externa (Tubos de 3")',
+                            queEs: 'Ductos subterráneos exclusivos desde la cámara de entrada hasta la copropiedad.',
+                            ejemplo: '≤50 PAU: 2 tubos | 50–300 PAU: 3 tubos | >300 PAU: 4 tubos (Ø 3")',
+                            comoLeer: 'Radio mínimo de curvatura 500 mm. La canalización de enlace superior (SETS a antenas) lleva mín. 2 ductos de 1½" o canaleta 6000 mm².'
+                        }
+                    ]
+                },
+                {
+                    titulo: 'Tabla 3: Fórmulas Oficiales de Capacidad, Tuberías y Bandejas RITEL',
+                    descripcion: 'Ecuaciones normativas usadas por la Calculadora de Tubos SCITIC.',
+                    columnas: [
+                        {
+                            campo: 'Capacidad Subida SETI (Distribución)',
+                            queEs: 'Número y calibre de cables proyectados desde el SETI hacia los gabinetes de piso.',
+                            ejemplo: '(3 × Ø6,75 mm) + (1 × Ø3,7 mm + 1 × Ø6,75 mm) × N° PAUs',
+                            comoLeer: 'Reserva espacio para 6 proveedores concurrentes en la copropiedad y 3 por vivienda.'
+                        },
+                        {
+                            campo: 'Capacidad Bajada SETS (Distribución)',
+                            queEs: 'Cables proyectados desde cubierta/SETS hacia los gabinetes de piso.',
+                            ejemplo: '(10 × Ø6,75 mm) + (1 × Ø3,7 mm) × N° PAUs',
+                            comoLeer: 'SETI y SETS pueden compartir tubería/bandeja sumando sus áreas. En SETU se suman ambas capacidades.'
+                        },
+                        {
+                            campo: 'Capacidad Dispersión e Interna de Usuario',
+                            queEs: 'Cables desde gabinete de piso al PAU y desde el PAU a cada toma.',
+                            ejemplo: 'Dispersión: (2×Ø3,7 + 2×Ø6,75 mm) × PAUs | Interna: (2×Ø6,6 mm) × N° Tomas',
+                            comoLeer: 'A cada vivienda llegan mínimo 2 tubos de ¾" hasta la caja de PAU.'
+                        },
+                        {
+                            campo: 'Fórmula Cantidad de Tubos',
+                            queEs: 'Cálculo de tubos físicos (máx. 2" en distribución/dispersión), redondeado al entero superior.',
+                            ejemplo: 'Tubos = Suma(Área circular cables) / [Área tubo × (1 - 0,15 × Curvas) × 0,5]',
+                            comoLeer: 'Cada curva > 60° descuenta 15% de capacidad. Máximo 2 curvas de 90° entre cajas de paso; radio mínimo 85 mm.'
+                        },
+                        {
+                            campo: 'Fórmula Bandejas / Canaletas Portacables',
+                            queEs: 'Área interna requerida cuando se usa bandeja o canaleta en lugar de tubería.',
+                            ejemplo: 'Área bandeja = Suma(Área cuadrada cables) × 2',
+                            comoLeer: 'Cada cable se toma como un cuadrado de lado = diámetro. Altura máx. bandeja: 8 cm (distribución/dispersión) y 5 cm (interna).'
+                        }
+                    ]
+                },
+                {
+                    titulo: 'Tabla 4: Requisitos Técnicos de la Red TDT (Televisión Digital Terrestre)',
+                    descripcion: 'Parámetros obligatorios de señal, tomas y garantías en la norma RITEL 2025.',
+                    columnas: [
+                        {
+                            campo: 'Calidad de Señal en Toma de Usuario',
+                            queEs: 'Valores medidos en el conector F hembra de 75 Ω (canales 14 al 51, excluyendo 52 al 69).',
+                            ejemplo: 'Nivel: 47–70 dBµV (470–698 MHz) | MER ≥ 21 dB | BER ≤ 10⁻⁷ (LDPC)',
+                            comoLeer: 'Margen de enlace LKM ≥ 3 dB (con MER ≥ 26 dB en cabecera). Se permite muestreo NTC 2859-1 en certificación.'
+                        },
+                        {
+                            campo: 'Cantidad Mínima de Tomas TDT por Vivienda',
+                            queEs: 'Número de tomas según el valor de la vivienda (priorizando sala-comedor y alcoba principal).',
+                            ejemplo: 'VIS: 1 c/4 espacios | >VIS–500 SMMLV: 1 c/3 (sin cocina) | >500 SMMLV: 1 c/2',
+                            comoLeer: 'Además 1 toma TDT obligatoria en cada salón comunal. En casas de 2+ pisos: mín. 1 toma por piso.'
+                        },
+                        {
+                            campo: 'Cajas de Toma Totales (Datos + TDT) y Garantía',
+                            queEs: 'Total de cajas empotradas por vivienda y soporte posventa del constructor.',
+                            ejemplo: 'Garantía TDT: 6 meses (constructor) | Equipos activos: 1 año (proveedor)',
+                            comoLeer: 'Prohibido usar la infraestructura RITEL para citofonía. Todo cable debe ir etiquetado en PAU y toma.'
+                        }
+                    ]
+                }
+            ],
+            ejemplos: [
+                {
+                    titulo: 'Ejemplo 1: Elegir el gabinete de piso para un edificio de 8 apartamentos por piso',
+                    escenario: 'Un piso típico tiene exactamente 8 apartamentos (8 cajas de PAU).',
+                    pasos: [
+                        'Consulta la <strong>Tabla 4</strong> de la norma (rango de 5 a 8 cajas de PAU).',
+                        'Dimensiona un gabinete de piso mínimo de <code>550 mm (ancho) × 1000 mm (alto) × 200 mm (profundidad)</code>.',
+                        'Verifica que incluya puerta con llave, tomacorriente doble de 15 A y que de allí salgan mínimo 2 tubos de ¾" hacia la Caja de PAU de cada apartamento.'
+                    ],
+                    resultado: 'Cumple 100% con el numeral 2.2.7 de la Resolución CRC 7930 de 2025.'
+                },
+                {
+                    titulo: 'Ejemplo 2: Cuántas tomas TDT lleva un apartamento No VIS (hasta 500 SMMLV) de 6 espacios',
+                    escenario: 'El apartamento tiene Sala-Comedor, Estudio, 3 Alcobas y Cocina (se excluye la cocina para el conteo: 5 espacios).',
+                    pasos: [
+                        'Para rango > VIS hasta 500 SMMLV se exige 1 toma TDT por cada 3 espacios habitacionales (sin cocina).',
+                        'Se priorizan <strong>Sala-Comedor</strong> y <strong>Habitación Principal</strong> (2 tomas).'
+                    ],
+                    resultado: 'Mínimo 2 tomas de TV TDT con señal entre 47 y 70 dBµV.'
+                }
+            ],
+            problemas: [
+                {
+                    sintoma: 'El muro del pasillo solo tiene 12 cm y no cabe un gabinete de 20 cm de fondo',
+                    causa: 'Muchos muros divisorios no tienen 200 mm de espesor.',
+                    solucion: 'La norma permite instalar el gabinete sobre un <strong>pedestal de 10 cm o 15 cm</strong> o en montaje superficial cumpliendo los 200 mm de profundidad útil.'
+                },
+                {
+                    sintoma: 'Quieren pasar el cableado de citofonía por los tubos de RITEL',
+                    causa: 'Confusión común en obra para ahorrar tubería.',
+                    solucion: 'El numeral 2.1 (ítem 13) lo prohíbe expresamente: la infraestructura RITEL es exclusiva para telecomunicaciones y TDT; la citofonía debe ir por su propia canalización.'
+                }
+            ],
+            consejos: [
+                'Antes de iniciar obra, radica o consulta la cobertura TDT ante el MinTIC y conserva la respuesta para la inspección ONAC.',
+                'Usa nuestra Calculadora de Tubos RITEL para aplicar automáticamente las fórmulas de capacidad de SETI, SETS, curvas >60° y bandejas.'
+            ]
+        },
+
+        {
             slug: 'glosario',
             titulo: 'Glosario para Principiantes y Sitios de Interés',
             categoria: 'Referencia • Conceptos y Enlaces',

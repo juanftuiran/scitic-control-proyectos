@@ -10,7 +10,7 @@
 (function (window, document) {
     'use strict';
 
-    const ASSET_VER = '25';
+    const ASSET_VER = '26';
     let loadPromise = null;
 
     function detectContextSlug() {

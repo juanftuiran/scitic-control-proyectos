@@ -143,12 +143,12 @@
         ],
         'calculadora-tubos': [
             { label: '🏢 Escribir secuencia en Torre Atípica', query: 'como escribo torre atipica' },
-            { label: '🔢 ¿Qué es PAU Acumulado (SETI/SETS)?', query: 'que es pau acumulado' },
-            { label: '🟨 ¿Para qué sirve Tramo Extra SETI?', query: 'que es tramo extra seti' },
-            { label: '📦 ¿Cómo leer Bandejas Portacables?', query: 'como leer ancho bandeja seti y sets' }
+            { label: '📐 Medidas Gabinete de Piso (ej. 8 PAUs)', query: 'que dimensiones exige un piso de 8 paus en el gabinete' },
+            { label: '🧮 Fórmulas RITEL de tubos y bandejas', query: 'cual es la formula de tuberias ritel' },
+            { label: '🟨 ¿Para qué sirve Tramo Extra SETI?', query: 'que es tramo extra seti' }
         ],
         'loss-gen-app': [
-            { label: '📡 Rango 47–70 dBµV y colores', query: 'cual es el rango permitido de tdt' },
+            { label: '📡 Rango 47–70 dBµV y requisitos TDT RITEL', query: 'que exige ritel para la red de tdt' },
             { label: '🔴 Pisos altos superan 70 dBµV', query: 'pisos superiores me dan mas de 70 dbuv' },
             { label: '🔻 Pisos bajos caen debajo de 47 dBµV', query: 'pisos de abajo menores a 47 dbuv' },
             { label: '🔌 ¿Qué es Derivación (dB) vs Paso (dB)?', query: 'diferencia entre derivacion y paso' }
@@ -164,6 +164,12 @@
             { label: '🚫 ¿Para qué sirve "No Aplica"?', query: 'que hace el estado no aplica' },
             { label: '📑 Orden de las 5 pestañas de Obra', query: 'como usar informes de obra tdt' },
             { label: '🏷️ ¿Qué son Cargas y Etiquetas?', query: 'que son cargas en informes de obra' }
+        ],
+        'guia-ritel': [
+            { label: '📦 ¿Qué es un PAU y medidas de Caja PAU?', query: 'que es un pau y caja de pau' },
+            { label: '🗄️ Gabinete de Piso para 8 PAUs', query: 'que dimensiones exige un piso de 8 paus en el gabinete' },
+            { label: '🧮 Fórmulas RITEL de tubos y bandejas', query: 'cual es la formula de tuberias ritel' },
+            { label: '📡 Requisitos TDT en RITEL 2025', query: 'que exige ritel para la red de tdt' }
         ],
         'glosario': [
             { label: '📖 ¿Qué es PAU, SETI, SETS y SETU?', query: 'diferencia entre seti sets y setu' },
@@ -189,6 +195,7 @@
             'loss-fiber-app': 'Estás en la <b>Calculadora de Fibra Óptica</b>. Preguntas frecuentes de este módulo:',
             'informes-obra': 'Estás en <b>Registro de Instalación TDT (Obra)</b>. Preguntas frecuentes de este módulo:',
             'primeros-pasos': 'Estás en el <b>Inicio / Selector de Módulos</b>. ¿En qué te ayudo hoy?',
+            'guia-ritel': 'Estás en la <b>Guía Completa RITEL 2025</b>. Pregúntame por medidas, fórmulas o requisitos TDT:',
             'glosario': 'Estás en el <b>Glosario / Sitios de Interés</b>. Escribe cualquier sigla o elige un tema:'
         };
         return map[slug] || '¡Hola! Soy el <b>Asistente Virtual SCITIC</b>. Pregúntame sobre cualquier módulo, columna de tabla o término técnico:';

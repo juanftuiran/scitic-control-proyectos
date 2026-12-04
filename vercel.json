@@ -24,6 +24,8 @@
     { "source": "/help/loss-fiber-app/", "destination": "/help" },
     { "source": "/help/informes-obra", "destination": "/help" },
     { "source": "/help/informes-obra/", "destination": "/help" },
+    { "source": "/help/guia-ritel", "destination": "/help" },
+    { "source": "/help/guia-ritel/", "destination": "/help" },
     { "source": "/help/glosario", "destination": "/help" },
     { "source": "/help/glosario/", "destination": "/help" },
     { "source": "/horas", "destination": "/" },

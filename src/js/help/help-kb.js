@@ -17,6 +17,7 @@
         { label: '📡 TDT Coaxial', query: 'rango 47 70 dbuv perdidas tdt' },
         { label: '💡 Fibra Óptica', query: 'que es caja nap y potencia rx' },
         { label: '📋 Obra TDT', query: 'como clonar pisos en informes de obra' },
+        { label: '📘 Norma RITEL', query: 'que dimensiones exige un piso de 8 paus en el gabinete' },
         { label: '📖 Glosario', query: 'que significa ritel pau seti sets' },
         { label: '🔐 Roles y Acceso', query: 'diferencia entre administrador moderador colaborador' }
     ];
@@ -1404,6 +1405,146 @@
             respuesta: '1) Verifica tu conexión a internet y recarga la página (<code>Ctrl + F5</code>).<br>2) Si es un problema de permisos o credenciales, contacta al Administrador de SCITIC.<br>3) Si un cálculo arroja alerta roja, revisa la sección <b>Problemas Frecuentes</b> dentro de la guía de esa herramienta en <code>/help</code>.',
             links: [{ label: 'Volver al Centro de Ayuda', url: '/help' }],
             sugerencias: ['¿Cómo funciona Guardar en Servidor?', '¿Cómo uso el Centro de Ayuda?']
+        },
+
+        // =================================================================
+        // 10. GUÍA COMPLETA NORMA RITEL 2025 (RES. CRC 7930 / 6771)
+        // =================================================================
+        {
+            id: 'ritel-que-es-pau-caja',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué es un PAU y qué dimensiones exige la Caja de PAU?',
+            preguntas: [
+                'que es un pau',
+                'que es un pau y caja de pau',
+                'medidas minimas de la caja de pau',
+                'a que altura se instala la caja de pau'
+            ],
+            keywords: 'pau caja punto acceso usuario medidas 300x300x60 300x500x60 altura 200 2300 mm tomacorriente 500 mm 100 m2',
+            respuesta: 'El <b>PAU (Punto de Acceso al Usuario)</b> es la caja dentro de cada vivienda (o local/administración) donde entra la red del edificio y se reparte hacia las tomas internas.<br>• <b>Medidas mínimas (Res. 7930/2025):</b> <code>300 × 300 × 60 mm</code> (alto × ancho × profundo), o <code>300 × 500 × 60 mm</code> si lleva tomacorriente doble en su interior.<br>• <b>Altura:</b> entre <code>200 mm</code> y <code>2300 mm</code> del suelo.<br>• <b>Energía:</b> tomacorriente doble a máximo <code>500 mm</code> de distancia. En uso mixto sin divisiones: 1 caja PAU por cada <code>100 m²</code> o fracción.',
+            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Qué es un Gabinete de Piso y qué medidas exige para 8 PAUs?', '¿Cuántos tubos llegan a cada PAU?']
+        },
+        {
+            id: 'ritel-gabinete-piso-dimensiones',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué es un Gabinete de Piso y qué dimensiones exige (ej. 4 u 8 PAUs)?',
+            preguntas: [
+                'que es un gabinete de piso',
+                'que dimensiones exige un piso de 8 paus en el gabinete',
+                'medidas gabinete de piso para 4 paus o mas de 8 paus',
+                'que lleva un gabinete de piso ritel'
+            ],
+            keywords: 'gabinete de piso dimensiones medidas 4 pau 5 a 8 pau 8 paus 500x700x200 550x1000x200 550x2000x200 pedestal 15A llave',
+            respuesta: 'El <b>Gabinete de Piso</b> es el armario cerrado con llave en el pasillo de cada piso donde se conecta la red vertical con la de los apartamentos.<br><b>Medidas mínimas (Ancho × Alto × Profundo) según Tabla 4 (Res. 7930/2025):</b><br>• <b>Hasta 4 PAUs:</b> <code>500 × 700 × 200 mm</code><br>• <b>De 5 a 8 PAUs (incluye 8 PAUs):</b> <code>550 × 1000 × 200 mm</code><br>• <b>Más de 8 PAUs:</b> varios gabinetes o uno único cuya área (Ancho × Alto) sea ≥ a la suma, con mín. 550×1000×200 mm.<br>• <b>Edificios > 20 pisos:</b> mín. <code>550 × 2000 × 200 mm</code>.<br>Siempre lleva <b>tomacorriente doble mín. 15 A</b>. Si el muro no da 20 cm, se usa pedestal de 10 o 15 cm.',
+            links: [{ label: 'Ver Tabla de Gabinetes RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Se pueden meter amplificadores TDT en el gabinete de piso?', '¿Qué es un PAU y qué medidas tiene?']
+        },
+        {
+            id: 'ritel-gabinete-complementario-tdt',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Se pueden instalar amplificadores TDT dentro del Gabinete de Piso?',
+            preguntas: [
+                'puedo poner un amplificador tdt en el gabinete de piso',
+                'medidas gabinete complementario tdt'
+            ],
+            keywords: 'gabinete complementario amplificador igualador tdt 450x450x150 piso',
+            respuesta: '<b>No.</b> La norma RITEL (numeral 2.4.1.3) prohíbe ubicar amplificadores o igualadores TDT dentro del gabinete de piso. Debe instalarse un <b>gabinete complementario</b> lo más próximo posible con dimensiones mínimas de <code>450 × 450 × 150 mm</code> (ancho × alto × profundo).',
+            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Qué dimensiones exige un gabinete de piso para 8 PAUs?']
+        },
+        {
+            id: 'ritel-salones-seti-sets-setu',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Dimensiones y requisitos de los cuartos SETI, SETS y SETU en RITEL 2025',
+            preguntas: [
+                'que dimensiones debe tener el cuarto seti sets o setu',
+                'medidas salon de equipos de telecomunicaciones ritel',
+                'requisitos electricos puerta iluminacion seti sets'
+            ],
+            keywords: 'cuarto salon gabinete seti sets setu dimensiones 2000x1000x500 2000x1500x500 2000x2000x500 puerta 900 300 lux 2 metros',
+            respuesta: '<b>SETI y SETS (Alto × Ancho × Profundo):</b><br>• Hasta 60 PAUs: <code>2000 × 1000 × 500 mm</code><br>• 61 a 90 PAUs: <code>2000 × 1500 × 500 mm</code><br>• Más de 90 PAUs: <code>2000 × 2000 × 500 mm</code><br><b>SETU (Salón Único):</b> ≤60 PAUs: <code>2000×1500×1000 mm</code> | 61–120: <code>2000×2000×1000 mm</code> | >120: <code>2000×2500×1000 mm</code>.<br><b>Requisitos:</b> puerta metálica mín. 900×2000 mm hacia afuera con persiana, escalerilla ≥10 cm, mín. 2 tomas 15 A (SETI) / +2 para cabecera (SETS) / 4 (SETU), iluminación <b>300 lux</b> + luz de emergencia y a mín. <b>2 m</b> de transformadores o ascensores.',
+            links: [{ label: 'Ver Tabla Salones RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Qué es la Cámara de Entrada y cuántos tubos lleva?', '¿Qué es un Gabinete de Piso?']
+        },
+        {
+            id: 'ritel-camaras-y-canalizacion-externa',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Medidas de Cámara de Entrada, Enlace y Canalización Externa (tubos de 3")',
+            preguntas: [
+                'cuantos tubos de 3 pulgadas lleva la canalizacion externa',
+                'medidas de la camara de entrada ritel',
+                'dimensiones camara de enlace'
+            ],
+            keywords: 'camara entrada enlace canalizacion externa tubos 3 pulgadas 600x600x500 800x1200x1200 drenaje radio 500 mm',
+            respuesta: '• <b>Cámara de Entrada:</b> mín. <code>600 × 600 × 500 mm</code> (peatonal) o <code>800 × 1200 × 1200 mm</code> (vehicular), con drenaje de 20×20 cm; prohibido dejar equipos o reservas.<br>• <b>Cámara de Enlace:</b> <code>600×600×500 mm</code> (recta o 1 giro) u <code>800×600×500 mm</code> (doble giro).<br>• <b>Canalización Externa (tubos mín. Ø 3", radio curvatura ≥ 500 mm):</b> Hasta 50 PAUs = <code>2 tubos</code> | 50 a 300 PAUs = <code>3 tubos</code> | > 300 PAUs = <code>4 tubos</code>.<br>• <b>Enlace Superior (SETS a antenas):</b> mín. 2 ductos de 1½" o canaleta 6000 mm².',
+            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Cuál es la fórmula para calcular tuberías en RITEL?']
+        },
+        {
+            id: 'ritel-formulas-tubos-y-bandejas',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Fórmulas oficiales RITEL para calcular Tuberías, Bandejas y Capacidad de Cables',
+            preguntas: [
+                'cual es la formula de tuberias ritel',
+                'como calcula ritel los cables de seti sets y dispersion',
+                'formula de bandejas portacables ritel',
+                'cuantos tubos van del gabinete de piso al pau'
+            ],
+            keywords: 'formula tuberias bandejas portacables capacidad cables seti sets dispersion interna usuario 0.15 0.5 curvas 60 85 mm',
+            respuesta: '<b>1. Capacidad en cables:</b><br>• <b>Subida SETI:</b> <code>(3×Ø6,75 mm) + (1×Ø3,7 + 1×Ø6,75 mm) × PAUs</code><br>• <b>Bajada SETS:</b> <code>(10×Ø6,75 mm) + (1×Ø3,7 mm) × PAUs</code><br>• <b>Dispersión:</b> <code>(2×Ø3,7 + 2×Ø6,75 mm) × PAUs</code> (mín. <b>2 tubos de ¾"</b> a cada PAU).<br>• <b>Interna usuario:</b> <code>(2×Ø6,6 mm) × N° Tomas</code>.<br><b>2. Fórmula Tubos (máx. 2", redondeo arriba):</b> <code>Área cables / [Área tubo × (1 - 0,15 × Curvas) × 0,5]</code> (curva >60°, máx. 2 de 90° entre cajas, radio mín. 85 mm).<br><b>3. Fórmula Bandejas:</b> <code>Área cuadrada cables × 2</code> (alto máx. 8 cm en distribución, 5 cm en interna).',
+            links: [
+                { label: 'Ver Fórmulas en Guía RITEL', url: '/help/guia-ritel' },
+                { label: 'Abrir Calculadora de Tubos', url: '/herramientas/calculadora-tubos' }
+            ],
+            sugerencias: ['¿Qué es PAU Acumulado en la Calculadora?', '¿Qué medidas tienen las Cajas de Toma y de Paso?']
+        },
+        {
+            id: 'ritel-cajas-toma-y-paso',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Medidas y cantidades de Cajas de Toma de Usuario y Cajas de Paso',
+            preguntas: [
+                'medidas cajas de toma de usuario y cajas de paso',
+                'cuantas cajas de toma de usuario lleva un apartamento vis o no vis',
+                'se pueden usar cajas de paso en lugar de curvas'
+            ],
+            keywords: 'cajas toma usuario caja de paso 101x101x47.6 97x97x41 100x100 mm vis 500 smmlv tramos rectos',
+            respuesta: '• <b>Caja de Paso:</b> mín. <code>100 × 100 mm</code>; <b>solo en tramos rectos</b> (prohibido usarlas para reemplazar curvas).<br>• <b>Caja de Toma de Usuario:</b> metálica <code>101 × 101 × 47,6 mm</code>; no metálica <code>97 × 97 × 41 mm</code>; toma eléctrica a máx. <code>500 mm</code>.<br>• <b>Cantidad por vivienda:</b><br>– <b>VIS:</b> 3 cajas en 1 de cada 4 espacios (o fracción) y 1 en cada espacio restante (sin cocina).<br>– <b>>VIS hasta 500 SMMLV:</b> 3 cajas en 1 de cada 4 espacios (sin cocina) y 1 en los demás (incl. cocina); monoambiente mín. 3.<br>– <b>>500 SMMLV y zonas comunes:</b> 3 cajas por cada espacio habitacional.',
+            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Cuántas tomas de TV TDT exige RITEL por apartamento?']
+        },
+        {
+            id: 'ritel-red-tdt-parametros',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Requisitos de la Red TDT en RITEL 2025 (señal, canales, tomas y garantía)',
+            preguntas: [
+                'que exige ritel para la red de tdt',
+                'cuantas tomas tdt lleva un apartamento',
+                'cuantas tomas de tv tdt debe tener un apartamento',
+                'que es ber mer y canales 14 a 51 en tdt',
+                'se puede pasar citofonia por la tuberia ritel'
+            ],
+            keywords: 'tdt ritel 47 70 dbuv mer 21 db ber 10-7 canales 14 51 52 69 tomas tv vis 500 smmlv garantia 6 meses citofonia',
+            respuesta: '• <b>Señal en toma (conector F hembra 75 Ω):</b> <code>47 a 70 dBµV</code> (470–698 MHz, canales <b>14 al 51</b>, excluyendo 52–69), <code>MER ≥ 21 dB</code> (LKM ≥ 3 dB con cabecera ≥ 26 dB) y <code>BER ≤ 10⁻⁷</code> (LDPC).<br>• <b>Tomas TDT por vivienda (priorizando sala-comedor y alcoba principal):</b> VIS = 1 cada 4 espacios | >VIS–500 SMMLV = 1 cada 3 (sin cocina) | >500 SMMLV = 1 cada 2 | +1 en salón comunal.<br>• <b>Reglas clave:</b> 1 solo cable TDT por PAU, garantía de <b>6 meses</b> del constructor (1 año en equipos activos) y <b>prohibido usar la infraestructura RITEL para citofonía</b>.',
+            links: [
+                { label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' },
+                { label: 'Abrir Calculadora TDT Coaxial', url: '/herramientas/loss-gen-app' }
+            ],
+            sugerencias: ['¿Qué documentos exige la Certificación ONAC del RITEL?']
+        },
+        {
+            id: 'ritel-certificacion-y-vigencia',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Certificación RITEL ante ONAC, firmas exigidas y vigencia de Res. 7930 de 2025',
+            preguntas: [
+                'que documentos pide la certificacion ritel onac',
+                'quien puede firmar los diseños ritel',
+                'cuando entra en vigencia ritel 2025 resolucion 7930'
+            ],
+            keywords: 'certificacion plena onac formato 1 2 3 4 site survey matricula profesional ingeniero vigencia 1 julio 2026',
+            respuesta: '• <b>Certificación Plena:</b> Formato 1 (Declaración Constructor) + Formato 2 (Infraestructura Soporte, OEC ONAC) + Formato 3 (Red TDT, OEC ONAC, si hay cobertura) + Formato 4 (Productos) + Informe de <b>Site Survey</b> (plano + mediciones TDT con nivel y azimut).<br>• <b>Firmas:</b> Infraestructura soporte por Ing. Electrónico, de Telecomunicaciones o Eléctrico/Electricista con matrícula vigente; Red TDT por Ing. Electrónico o de Telecomunicaciones.<br>• <b>Vigencia Res. 7930/2025:</b> rige desde el <b>1 de julio de 2026</b> para proyectos de vivienda en propiedad horizontal que a esa fecha no tengan licencia, radicación ni preventa.',
+            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            sugerencias: ['¿Qué dimensiones exige el Gabinete de Piso?', '¿Cuáles son las fórmulas de tuberías RITEL?']
         }
     ];
 })(window);
