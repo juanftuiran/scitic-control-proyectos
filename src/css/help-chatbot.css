@@ -109,10 +109,10 @@
     transition: background 0.18s ease, border-color 0.18s ease;
 }
 
-.scitic-chat-icon-btn:hover {
-    background: var(--primary-soft, rgba(16, 185, 129, 0.16));
-    border-color: var(--primary, #10b981);
-    color: var(--primary, #10b981);
+#sciticHelpChatPanel .scitic-chat-icon-btn:hover {
+    background: rgba(148, 163, 184, 0.16);
+    border-color: var(--text-heading, #0f172a);
+    color: var(--text-heading, #0f172a);
 }
 
 .scitic-chat-messages {
@@ -164,33 +164,35 @@
     border-bottom-left-radius: 4px;
 }
 
-.scitic-chat-bubble code {
+#sciticHelpChatPanel .scitic-chat-bubble code {
     font-family: var(--font-mono, monospace);
-    background: var(--primary-soft, rgba(16, 185, 129, 0.16));
-    color: var(--primary, #10b981);
-    padding: 1px 5px;
+    background: #fef08a;
+    color: #111827;
+    font-weight: 700;
+    padding: 1px 6px;
     border-radius: 5px;
-    font-size: 0.8em;
+    border: 1px solid #facc15;
+    font-size: 0.82em;
 }
 
-.scitic-chat-answer-title {
+#sciticHelpChatPanel .scitic-chat-answer-title {
     display: block;
     font-size: 0.88rem;
     font-weight: 800;
-    color: var(--text-heading, #f8fafc);
+    color: var(--text-heading, #0f172a);
     margin-bottom: 5px;
 }
 
-.scitic-chat-badge {
+#sciticHelpChatPanel .scitic-chat-badge {
     display: inline-block;
     font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
-    background: var(--primary-soft, rgba(16, 185, 129, 0.15));
-    color: var(--primary, #10b981);
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--text-heading, #0f172a);
     margin-bottom: 6px;
 }
 
@@ -201,7 +203,7 @@
     margin-top: 8px;
 }
 
-.scitic-chat-link-pill {
+#sciticHelpChatPanel .scitic-chat-link-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -210,16 +212,16 @@
     padding: 5px 10px;
     border-radius: 999px;
     text-decoration: none;
-    background: var(--primary-soft, rgba(16, 185, 129, 0.14));
-    color: var(--primary, #10b981);
-    border: 1px solid var(--primary-border, rgba(16, 185, 129, 0.3));
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text-heading, #0f172a);
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.35));
     transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.scitic-chat-link-pill:hover {
+#sciticHelpChatPanel .scitic-chat-link-pill:hover {
     transform: translateY(-1px);
-    background: var(--primary, #10b981);
-    color: #ffffff;
+    background: var(--text-heading, #0f172a);
+    color: var(--bg-body, #ffffff);
 }
 
 .scitic-chat-chips {
@@ -247,10 +249,10 @@
     transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
-.scitic-chat-chip:hover {
-    border-color: var(--primary, #10b981);
-    background: var(--primary-soft, rgba(16, 185, 129, 0.14));
-    color: var(--primary, #10b981);
+#sciticHelpChatPanel .scitic-chat-chip:hover {
+    border-color: var(--text-heading, #0f172a);
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--text-heading, #0f172a);
 }
 
 .scitic-chat-related {
