@@ -132,6 +132,8 @@
         }
         return null;
     }
+
+    function escapeHtml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
