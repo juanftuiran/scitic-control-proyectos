@@ -470,9 +470,11 @@
                 'que pasa si tengo mas de 70 dbuv o menos de 47'
             ],
             keywords: '47 70 dbuv rango conforme verde rojo amarillo saturacion pixelacion crc 5405',
-            respuesta: 'Según norma RITEL / CRC 5405, el televisor debe recibir entre <b>47 y 70 dBµV</b> (tanto en 470 MHz como en 698 MHz).<br>• <b>Verde:</b> dentro de norma (conforme).<br>• <b>Rojo < 47 dBµV:</b> señal muy débil (se pixela).<br>• <b>Rojo > 70 dBµV:</b> señal muy fuerte (satura el TV).',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 32 (Numeral 2.4.1.4)',
+            respuesta: 'Según la norma RITEL (Res. CRC 7930 de 2025, <b>pág. 32</b>), el televisor debe recibir entre <b>47 y 70 dBµV</b> (tanto en 470 MHz como en 698 MHz).<br>• <b>Verde:</b> dentro de norma (conforme).<br>• <b>Rojo < 47 dBµV:</b> señal muy débil (se pixela).<br>• <b>Rojo > 70 dBµV:</b> señal muy fuerte (satura el TV).',
             links: [
-                { label: 'Guía Calculadora TDT Coaxial', url: '/help/loss-gen-app' },
+                { label: '📄 Ver Pág. 32 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=32' },
+                { label: 'Ver detalles en Guía TDT', url: '/help/loss-gen-app' },
                 { label: 'Abrir Calculadora TDT', url: '/herramientas/loss-gen-app' }
             ],
             sugerencias: ['Me sale >70 dBµV en pisos altos, ¿qué hago?', '¿Por qué falla en 698 MHz pero no en 470 MHz?']
@@ -743,10 +745,12 @@
                 'resoluciones crc 6771 5993'
             ],
             keywords: 'ritel 2025 norma reglamento crc 6771 5993 pdf sitios de interes',
-            respuesta: '<b>RITEL</b> es el Reglamento Interno de Telecomunicaciones en Colombia que regula los ductos y redes de TV/Internet en edificios y conjuntos nuevos. Puedes abrir los PDFs oficiales de la <b>Norma RITEL 2025</b> y las resoluciones CRC directamente en la página <b>Sitios de Interés</b> (<code>/sitios</code>).',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 1–38 | Res. CRC 6771 de 2022',
+            respuesta: '<b>RITEL</b> es el Reglamento Interno de Telecomunicaciones en Colombia que regula los ductos y redes de TV/Internet en edificios y conjuntos nuevos. Puedes abrir los PDFs oficiales directamente desde aquí o en <b>Sitios de Interés</b> (<code>/sitios</code>).',
             links: [
-                { label: 'Abrir Sitios de Interés', url: '/sitios' },
-                { label: 'Ver Glosario Completo', url: '/help/glosario' }
+                { label: '📄 Abrir PDF RITEL 2025', url: '/resolucion-crc-7930-de-2025.pdf#page=1' },
+                { label: '📄 Abrir PDF Res. 6771/2022', url: '/resolucion-crc-6771-de-2022.pdf#page=1' },
+                { label: 'Ver Guía RITEL y Sitios', url: '/help/guia-ritel' }
             ],
             sugerencias: ['¿Qué significan PAU, SETI, SETS y SETU?', '¿Dónde consulto cobertura TDT y catálogos?']
         },
@@ -760,8 +764,12 @@
                 'que significan las siglas seti sets'
             ],
             keywords: 'pau seti sets setu punto acceso usuario salon inferior superior unico',
-            respuesta: '• <b>PAU:</b> cada apartamento, casa o local que recibe el servicio.<br>• <b>SETI:</b> Salón Inferior (abajo en el edificio) donde llegan los operadores de internet y telefonía.<br>• <b>SETS:</b> Salón Superior (terraza/cubierta) donde van los equipos de la antena TDT.<br>• <b>SETU:</b> Salón Único usado en urbanizaciones o parcelaciones de casas.',
-            links: [{ label: 'Ver Glosario Completo', url: '/help/glosario' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 9–11 (Numeral 1.4 Definiciones)',
+            respuesta: '• <b>PAU:</b> cada apartamento, casa o local que recibe el servicio (<b>pág. 9</b>).<br>• <b>SETI:</b> Salón Inferior (abajo en el edificio) donde llegan los operadores de internet y telefonía (<b>pág. 10</b>).<br>• <b>SETS:</b> Salón Superior (terraza/cubierta) donde van los equipos de la antena TDT (<b>pág. 10</b>).<br>• <b>SETU:</b> Salón Único usado en urbanizaciones o parcelaciones de casas (<b>pág. 11</b>).',
+            links: [
+                { label: '📄 Ver Págs. 9–11 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=9' },
+                { label: 'Ver detalles en Glosario', url: '/help/glosario' }
+            ],
             sugerencias: ['¿Qué es dBµV vs dBm?', '¿Qué es un Derivador vs un Splitter?']
         },
         {
@@ -1219,8 +1227,12 @@
             titulo: '¿Por qué la norma RITEL penaliza las curvas mayores a 60°?',
             preguntas: ['por que importan las curvas mayores a 60 grados', 'que pasa si pongo curvas en calculadora'],
             keywords: 'curvas 60 grados codos friccion halado cable reduccion area',
-            respuesta: 'Cada curva cerrada (mayor a 60°) aumenta la fricción al halar cables dentro del tubo y puede dañar la fibra o el coaxial. Por eso RITEL exige dejar mayor holgura de espacio en tramos con curvas, lo que puede requerir un diámetro mayor o un tubo adicional.',
-            links: [{ label: 'Guía Calculadora de Tubos', url: '/help/calculadora-tubos' }],
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 8 (Gráfica 2) y Pág. 23',
+            respuesta: 'Cada curva cerrada mayor a 60° (ver Gráfica 2, <b>pág. 8</b>) aumenta la fricción al halar cables dentro del tubo y puede dañar la fibra o el coaxial. Por eso RITEL descuenta un 15% por curva en la fórmula (<b>pág. 23</b>), lo que puede requerir un diámetro mayor o un tubo adicional.',
+            links: [
+                { label: '📄 Ver Pág. 8 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=8' },
+                { label: 'Ver detalles en Calculadora', url: '/help/calculadora-tubos' }
+            ],
             sugerencias: ['¿Qué es Área (AT) y CNC?']
         },
         {
@@ -1379,20 +1391,26 @@
             titulo: '¿Por qué es obligatorio marcar o etiquetar los cables en RITEL?',
             preguntas: ['para que sirven las etiquetas o marquillas en ritel', 'por que contar etiquetas en obra'],
             keywords: 'etiquetas marquillas identificacion ritel cableado vertical dispersion',
-            respuesta: 'La norma RITEL exige identificar cada cable coaxial o de fibra en salidas de derivadores, cajas de paso y PAUs con su apartamento y piso correspondiente. Llevar el conteo en <b>Etiquetas</b> asegura el cumplimiento en la entrega e interventoría.',
-            links: [{ label: 'Guía Registro de Obra TDT', url: '/help/informes-obra' }],
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 33 (Numeral 2.4.2 c-d y 3.1.7)',
+            respuesta: 'La norma RITEL (<b>pág. 33</b>) exige identificar cada cable coaxial o de fibra con marquillas de larga duración en salidas de derivadores, cajas de paso, PAU y cajas de toma de usuario. Llevar el conteo en <b>Etiquetas</b> asegura el cumplimiento en la entrega e interventoría.',
+            links: [
+                { label: '📄 Ver Pág. 33 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=33' },
+                { label: 'Ver detalles en Obra TDT', url: '/help/informes-obra' }
+            ],
             sugerencias: ['¿Qué es una Carga Terminal de 75Ω?']
         },
         {
             id: 'glosario-crc-resoluciones',
             categoria: 'Glosario y Sitios',
-            titulo: '¿Qué son las Resoluciones CRC 5405, 5993 y 6771?',
-            preguntas: ['que es crc 5405 5993 6771', 'resoluciones ritel colombia'],
-            keywords: 'crc 5405 5993 6771 comision regulacion comunicaciones ritel colombia',
-            respuesta: 'Son las resoluciones oficiales de la <b>Comisión de Regulación de Comunicaciones (CRC)</b> de Colombia que expiden y actualizan el reglamento técnico RITEL para redes internas de telecomunicaciones y TDT. Puedes consultar los documentos oficiales desde <code>/sitios</code>.',
+            titulo: '¿Qué son las Resoluciones CRC 5405, 5993, 6771 y 7930?',
+            preguntas: ['que es crc 5405 5993 6771 7930', 'resoluciones ritel colombia'],
+            keywords: 'crc 5405 5993 6771 7930 comision regulacion comunicaciones ritel colombia',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 1–3 y 38 | Res. CRC 6771 de 2022',
+            respuesta: 'Son las resoluciones oficiales de la <b>Comisión de Regulación de Comunicaciones (CRC)</b> de Colombia que expiden y actualizan el reglamento técnico RITEL para redes internas de telecomunicaciones y TDT (<b>págs. 1–3</b>). Puedes abrir los PDFs directamente desde este proyecto o en <code>/sitios</code>.',
             links: [
-                { label: 'Abrir Sitios de Interés', url: '/sitios' },
-                { label: 'Ver Glosario Completo', url: '/help/glosario' }
+                { label: '📄 PDF Res. 7930 de 2025', url: '/resolucion-crc-7930-de-2025.pdf#page=1' },
+                { label: '📄 PDF Res. 6771 de 2022', url: '/resolucion-crc-6771-de-2022.pdf#page=1' },
+                { label: 'Abrir Sitios de Interés', url: '/sitios' }
             ],
             sugerencias: ['¿Qué es la norma RITEL 2025?']
         },
@@ -1421,8 +1439,12 @@
                 'a que altura se instala la caja de pau'
             ],
             keywords: 'pau caja punto acceso usuario medidas 300x300x60 300x500x60 altura 200 2300 mm tomacorriente 500 mm 100 m2',
-            respuesta: 'El <b>PAU (Punto de Acceso al Usuario)</b> es la caja dentro de cada vivienda (o local/administración) donde entra la red del edificio y se reparte hacia las tomas internas.<br>• <b>Medidas mínimas (Res. 7930/2025):</b> <code>300 × 300 × 60 mm</code> (alto × ancho × profundo), o <code>300 × 500 × 60 mm</code> si lleva tomacorriente doble en su interior.<br>• <b>Altura:</b> entre <code>200 mm</code> y <code>2300 mm</code> del suelo.<br>• <b>Energía:</b> tomacorriente doble a máximo <code>500 mm</code> de distancia. En uso mixto sin divisiones: 1 caja PAU por cada <code>100 m²</code> o fracción.',
-            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 9, 25 y 26 (Numeral 2.2.9)',
+            respuesta: 'El <b>PAU (Punto de Acceso al Usuario)</b> es la caja dentro de cada vivienda (o local/administración) donde entra la red del edificio y se reparte hacia las tomas internas.<br>• <b>Medidas mínimas:</b> <code>300 × 300 × 60 mm</code> (alto × ancho × profundo), o <code>300 × 500 × 60 mm</code> si lleva tomacorriente doble en su interior.<br>• <b>Altura:</b> entre <code>200 mm</code> y <code>2300 mm</code> del suelo.<br>• <b>Energía:</b> tomacorriente doble a máximo <code>500 mm</code> de distancia. En uso mixto sin divisiones: 1 caja PAU por cada <code>100 m²</code> o fracción.',
+            links: [
+                { label: '📄 Ver Pág. 25–26 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=25' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Qué es un Gabinete de Piso y qué medidas exige para 8 PAUs?', '¿Cuántos tubos llegan a cada PAU?']
         },
         {
@@ -1436,8 +1458,12 @@
                 'que lleva un gabinete de piso ritel'
             ],
             keywords: 'gabinete de piso dimensiones medidas 4 pau 5 a 8 pau 8 paus 500x700x200 550x1000x200 550x2000x200 pedestal 15A llave',
-            respuesta: 'El <b>Gabinete de Piso</b> es el armario cerrado con llave en el pasillo de cada piso donde se conecta la red vertical con la de los apartamentos.<br><b>Medidas mínimas (Ancho × Alto × Profundo) según Tabla 4 (Res. 7930/2025):</b><br>• <b>Hasta 4 PAUs:</b> <code>500 × 700 × 200 mm</code><br>• <b>De 5 a 8 PAUs (incluye 8 PAUs):</b> <code>550 × 1000 × 200 mm</code><br>• <b>Más de 8 PAUs:</b> varios gabinetes o uno único cuya área (Ancho × Alto) sea ≥ a la suma, con mín. 550×1000×200 mm.<br>• <b>Edificios > 20 pisos:</b> mín. <code>550 × 2000 × 200 mm</code>.<br>Siempre lleva <b>tomacorriente doble mín. 15 A</b>. Si el muro no da 20 cm, se usa pedestal de 10 o 15 cm.',
-            links: [{ label: 'Ver Tabla de Gabinetes RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 23 y 24 (Tabla 4, Numeral 2.2.7)',
+            respuesta: 'El <b>Gabinete de Piso</b> es el armario cerrado con llave en el pasillo de cada piso donde se conecta la red vertical con la de los apartamentos.<br><b>Medidas mínimas (Ancho × Alto × Profundo) según Tabla 4:</b><br>• <b>Hasta 4 PAUs:</b> <code>500 × 700 × 200 mm</code><br>• <b>De 5 a 8 PAUs (incluye 8 PAUs):</b> <code>550 × 1000 × 200 mm</code><br>• <b>Más de 8 PAUs:</b> varios gabinetes o uno único cuya área (Ancho × Alto) sea ≥ a la suma, con mín. <code>550 × 1000 × 200 mm</code>.<br>• <b>Edificios > 20 pisos:</b> mín. <code>550 × 2000 × 200 mm</code>.<br>Siempre lleva <b>tomacorriente doble mín. 15 A</b>. Si el muro no da 20 cm, se usa pedestal de 10 o 15 cm.',
+            links: [
+                { label: '📄 Ver Pág. 23 (Tabla 4) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=23' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Se pueden meter amplificadores TDT en el gabinete de piso?', '¿Qué es un PAU y qué medidas tiene?']
         },
         {
@@ -1449,8 +1475,12 @@
                 'medidas gabinete complementario tdt'
             ],
             keywords: 'gabinete complementario amplificador igualador tdt 450x450x150 piso',
-            respuesta: '<b>No.</b> La norma RITEL (numeral 2.4.1.3) prohíbe ubicar amplificadores o igualadores TDT dentro del gabinete de piso. Debe instalarse un <b>gabinete complementario</b> lo más próximo posible con dimensiones mínimas de <code>450 × 450 × 150 mm</code> (ancho × alto × profundo).',
-            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 24 y 32 (Numerales 2.2.7 y 2.4.1.3)',
+            respuesta: '<b>No.</b> La norma RITEL (<b>págs. 24 y 32</b>) prohíbe ubicar amplificadores o igualadores TDT dentro del gabinete de piso. Debe instalarse un <b>gabinete complementario</b> lo más próximo posible con dimensiones mínimas de <code>450 × 450 × 150 mm</code> (ancho × alto × profundo).',
+            links: [
+                { label: '📄 Ver Pág. 32 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=32' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Qué dimensiones exige un gabinete de piso para 8 PAUs?']
         },
         {
@@ -1463,8 +1493,12 @@
                 'requisitos electricos puerta iluminacion seti sets'
             ],
             keywords: 'cuarto salon gabinete seti sets setu dimensiones 2000x1000x500 2000x1500x500 2000x2000x500 puerta 900 300 lux 2 metros',
-            respuesta: '<b>SETI y SETS (Alto × Ancho × Profundo):</b><br>• Hasta 60 PAUs: <code>2000 × 1000 × 500 mm</code><br>• 61 a 90 PAUs: <code>2000 × 1500 × 500 mm</code><br>• Más de 90 PAUs: <code>2000 × 2000 × 500 mm</code><br><b>SETU (Salón Único):</b> ≤60 PAUs: <code>2000×1500×1000 mm</code> | 61–120: <code>2000×2000×1000 mm</code> | >120: <code>2000×2500×1000 mm</code>.<br><b>Requisitos:</b> puerta metálica mín. 900×2000 mm hacia afuera con persiana, escalerilla ≥10 cm, mín. 2 tomas 15 A (SETI) / +2 para cabecera (SETS) / 4 (SETU), iluminación <b>300 lux</b> + luz de emergencia y a mín. <b>2 m</b> de transformadores o ascensores.',
-            links: [{ label: 'Ver Tabla Salones RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 18–20 y 29 (Tablas 2 y 3, Numerales 2.2.5 y 2.3)',
+            respuesta: '<b>SETI y SETS (Alto × Ancho × Profundo, Tabla 2, pág. 19):</b><br>• Hasta 60 PAUs: <code>2000 × 1000 × 500 mm</code><br>• 61 a 90 PAUs: <code>2000 × 1500 × 500 mm</code><br>• Más de 90 PAUs: <code>2000 × 2000 × 500 mm</code><br><b>SETU (Salón Único, Tabla 3, pág. 19):</b> ≤60 PAUs: <code>2000 × 1500 × 1000 mm</code> | 61–120: <code>2000 × 2000 × 1000 mm</code> | >120: <code>2000 × 2500 × 1000 mm</code>.<br><b>Requisitos (págs. 20 y 29):</b> puerta metálica mín. 900×2000 mm hacia afuera con persiana, escalerilla ≥10 cm, mín. 2 tomas 15 A (SETI) / +2 cabecera (SETS) / 4 (SETU), iluminación <b>300 lux</b> + emergencia y a mín. <b>2 m</b> de transformadores o ascensores.',
+            links: [
+                { label: '📄 Ver Pág. 19 (Tablas 2–3) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=19' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Qué es la Cámara de Entrada y cuántos tubos lleva?', '¿Qué es un Gabinete de Piso?']
         },
         {
@@ -1477,8 +1511,12 @@
                 'dimensiones camara de enlace'
             ],
             keywords: 'camara entrada enlace canalizacion externa tubos 3 pulgadas 600x600x500 800x1200x1200 drenaje radio 500 mm',
-            respuesta: '• <b>Cámara de Entrada:</b> mín. <code>600 × 600 × 500 mm</code> (peatonal) o <code>800 × 1200 × 1200 mm</code> (vehicular), con drenaje de 20×20 cm; prohibido dejar equipos o reservas.<br>• <b>Cámara de Enlace:</b> <code>600×600×500 mm</code> (recta o 1 giro) u <code>800×600×500 mm</code> (doble giro).<br>• <b>Canalización Externa (tubos mín. Ø 3", radio curvatura ≥ 500 mm):</b> Hasta 50 PAUs = <code>2 tubos</code> | 50 a 300 PAUs = <code>3 tubos</code> | > 300 PAUs = <code>4 tubos</code>.<br>• <b>Enlace Superior (SETS a antenas):</b> mín. 2 ductos de 1½" o canaleta 6000 mm².',
-            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 14, 16, 17 y 18 (Tabla 1, Numerales 2.2.1–2.2.4)',
+            respuesta: '• <b>Cámara de Entrada (pág. 14):</b> mín. <code>600 × 600 × 500 mm</code> (peatonal) o <code>800 × 1200 × 1200 mm</code> (vehicular), drenaje 20×20 cm; prohibido equipos o reservas.<br>• <b>Cámara de Enlace (pág. 17):</b> <code>600 × 600 × 500 mm</code> (recta o 1 giro) u <code>800 × 600 × 500 mm</code> (doble giro).<br>• <b>Canalización Externa (Tabla 1, pág. 17, tubos Ø 3"):</b> ≤50 PAUs = <code>2 tubos</code> | 50–300 PAUs = <code>3 tubos</code> | >300 PAUs = <code>4 tubos</code>.<br>• <b>Enlace Superior (pág. 18):</b> mín. <code>2 ductos de 1½"</code> o canaleta <code>6000 mm²</code>.',
+            links: [
+                { label: '📄 Ver Pág. 17 (Tabla 1) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=17' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Cuál es la fórmula para calcular tuberías en RITEL?']
         },
         {
@@ -1492,9 +1530,11 @@
                 'cuantos tubos van del gabinete de piso al pau'
             ],
             keywords: 'formula tuberias bandejas portacables capacidad cables seti sets dispersion interna usuario 0.15 0.5 curvas 60 85 mm',
-            respuesta: '<b>1. Capacidad en cables:</b><br>• <b>Subida SETI:</b> <code>(3×Ø6,75 mm) + (1×Ø3,7 + 1×Ø6,75 mm) × PAUs</code><br>• <b>Bajada SETS:</b> <code>(10×Ø6,75 mm) + (1×Ø3,7 mm) × PAUs</code><br>• <b>Dispersión:</b> <code>(2×Ø3,7 + 2×Ø6,75 mm) × PAUs</code> (mín. <b>2 tubos de ¾"</b> a cada PAU).<br>• <b>Interna usuario:</b> <code>(2×Ø6,6 mm) × N° Tomas</code>.<br><b>2. Fórmula Tubos (máx. 2", redondeo arriba):</b> <code>Área cables / [Área tubo × (1 - 0,15 × Curvas) × 0,5]</code> (curva >60°, máx. 2 de 90° entre cajas, radio mín. 85 mm).<br><b>3. Fórmula Bandejas:</b> <code>Área cuadrada cables × 2</code> (alto máx. 8 cm en distribución, 5 cm en interna).',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 21–23, 25 y 26–27 (Numerales 2.2.6, 2.2.8 y 2.2.10)',
+            respuesta: '<b>1. Capacidad en cables:</b><br>• <b>Subida SETI (pág. 21):</b> <code>(3×Ø6,75 mm) + (1×Ø3,7 + 1×Ø6,75 mm) × PAUs</code><br>• <b>Bajada SETS (pág. 22):</b> <code>(10×Ø6,75 mm) + (1×Ø3,7 mm) × PAUs</code><br>• <b>Dispersión (págs. 24–25):</b> <code>(2×Ø3,7 + 2×Ø6,75 mm) × PAUs</code> (mín. <code>2 tubos de ¾"</code> a cada PAU).<br>• <b>Interna usuario (pág. 26):</b> <code>(2×Ø6,6 mm) × N° Tomas</code>.<br><b>2. Fórmula Tubos (pág. 23, máx. 2", redondeo arriba):</b> <code>Área cables / [Área tubo × (1 - 0,15 × Curvas) × 0,5]</code> (curva >60°, máx. 2 de 90° entre cajas, radio mín. 85 mm).<br><b>3. Fórmula Bandejas (pág. 23):</b> <code>Área cuadrada cables × 2</code> (alto máx. 8 cm distribución, 5 cm interna).',
             links: [
-                { label: 'Ver Fórmulas en Guía RITEL', url: '/help/guia-ritel' },
+                { label: '📄 Ver Pág. 23 (Fórmulas) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=23' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' },
                 { label: 'Abrir Calculadora de Tubos', url: '/herramientas/calculadora-tubos' }
             ],
             sugerencias: ['¿Qué es PAU Acumulado en la Calculadora?', '¿Qué medidas tienen las Cajas de Toma y de Paso?']
@@ -1509,8 +1549,12 @@
                 'se pueden usar cajas de paso en lugar de curvas'
             ],
             keywords: 'cajas toma usuario caja de paso 101x101x47.6 97x97x41 100x100 mm vis 500 smmlv tramos rectos',
-            respuesta: '• <b>Caja de Paso:</b> mín. <code>100 × 100 mm</code>; <b>solo en tramos rectos</b> (prohibido usarlas para reemplazar curvas).<br>• <b>Caja de Toma de Usuario:</b> metálica <code>101 × 101 × 47,6 mm</code>; no metálica <code>97 × 97 × 41 mm</code>; toma eléctrica a máx. <code>500 mm</code>.<br>• <b>Cantidad por vivienda:</b><br>– <b>VIS:</b> 3 cajas en 1 de cada 4 espacios (o fracción) y 1 en cada espacio restante (sin cocina).<br>– <b>>VIS hasta 500 SMMLV:</b> 3 cajas en 1 de cada 4 espacios (sin cocina) y 1 en los demás (incl. cocina); monoambiente mín. 3.<br>– <b>>500 SMMLV y zonas comunes:</b> 3 cajas por cada espacio habitacional.',
-            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 27 y 28 (Numerales 2.2.11 y 2.2.12)',
+            respuesta: '• <b>Caja de Paso (pág. 28):</b> mín. <code>100 × 100 mm</code>; <b>solo en tramos rectos</b> (prohibido usarlas para reemplazar curvas).<br>• <b>Caja de Toma de Usuario (pág. 27):</b> metálica <code>101 × 101 × 47,6 mm</code>; no metálica <code>97 × 97 × 41 mm</code>; toma eléctrica a máx. <code>500 mm</code>.<br>• <b>Cantidad por vivienda (pág. 28):</b><br>– <b>VIS:</b> 3 cajas en 1 de cada 4 espacios (o fracción) y 1 en cada espacio restante (sin cocina).<br>– <b>>VIS hasta 500 SMMLV:</b> 3 cajas en 1 de cada 4 espacios (sin cocina) y 1 en los demás (incl. cocina); monoambiente mín. 3.<br>– <b>>500 SMMLV y zonas comunes:</b> 3 cajas por cada espacio habitacional.',
+            links: [
+                { label: '📄 Ver Pág. 27–28 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=27' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Cuántas tomas de TV TDT exige RITEL por apartamento?']
         },
         {
@@ -1525,9 +1569,11 @@
                 'se puede pasar citofonia por la tuberia ritel'
             ],
             keywords: 'tdt ritel 47 70 dbuv mer 21 db ber 10-7 canales 14 51 52 69 tomas tv vis 500 smmlv garantia 6 meses citofonia',
-            respuesta: '• <b>Señal en toma (conector F hembra 75 Ω):</b> <code>47 a 70 dBµV</code> (470–698 MHz, canales <b>14 al 51</b>, excluyendo 52–69), <code>MER ≥ 21 dB</code> (LKM ≥ 3 dB con cabecera ≥ 26 dB) y <code>BER ≤ 10⁻⁷</code> (LDPC).<br>• <b>Tomas TDT por vivienda (priorizando sala-comedor y alcoba principal):</b> VIS = 1 cada 4 espacios | >VIS–500 SMMLV = 1 cada 3 (sin cocina) | >500 SMMLV = 1 cada 2 | +1 en salón comunal.<br>• <b>Reglas clave:</b> 1 solo cable TDT por PAU, garantía de <b>6 meses</b> del constructor (1 año en equipos activos) y <b>prohibido usar la infraestructura RITEL para citofonía</b>.',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 12, 30, 32 y 33 (Numerales 2.1.9, 2.1.13 y 2.4)',
+            respuesta: '• <b>Señal en toma (pág. 32, conector F 75 Ω):</b> <code>47 a 70 dBµV</code> (470–698 MHz, canales <b>14 al 51</b>, excluyendo 52–69 en pág. 30), <code>MER ≥ 21 dB</code> (LKM ≥ 3 dB con cabecera ≥ 26 dB) y <code>BER ≤ 10⁻⁷</code> (LDPC).<br>• <b>Tomas TDT por vivienda (pág. 32):</b> VIS = 1 cada 4 espacios | >VIS–500 SMMLV = 1 cada 3 (sin cocina) | >500 SMMLV = 1 cada 2 | +1 en salón comunal.<br>• <b>Reglas clave:</b> 1 solo cable TDT por PAU (pág. 31), garantía de <b>6 meses</b> del constructor (pág. 12) y <b>prohibido usar la infraestructura RITEL para citofonía</b> (pág. 12).',
             links: [
-                { label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' },
+                { label: '📄 Ver Pág. 32 (TDT) en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=32' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' },
                 { label: 'Abrir Calculadora TDT Coaxial', url: '/herramientas/loss-gen-app' }
             ],
             sugerencias: ['¿Qué documentos exige la Certificación ONAC del RITEL?']
@@ -1542,8 +1588,13 @@
                 'cuando entra en vigencia ritel 2025 resolucion 7930'
             ],
             keywords: 'certificacion plena onac formato 1 2 3 4 site survey matricula profesional ingeniero vigencia 1 julio 2026',
-            respuesta: '• <b>Certificación Plena:</b> Formato 1 (Declaración Constructor) + Formato 2 (Infraestructura Soporte, OEC ONAC) + Formato 3 (Red TDT, OEC ONAC, si hay cobertura) + Formato 4 (Productos) + Informe de <b>Site Survey</b> (plano + mediciones TDT con nivel y azimut).<br>• <b>Firmas:</b> Infraestructura soporte por Ing. Electrónico, de Telecomunicaciones o Eléctrico/Electricista con matrícula vigente; Red TDT por Ing. Electrónico o de Telecomunicaciones.<br>• <b>Vigencia Res. 7930/2025:</b> rige desde el <b>1 de julio de 2026</b> para proyectos de vivienda en propiedad horizontal que a esa fecha no tengan licencia, radicación ni preventa.',
-            links: [{ label: 'Ver Guía Completa RITEL', url: '/help/guia-ritel' }],
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 36–38 | Res. CRC 6771 de 2022 • Págs. 22–26',
+            respuesta: '• <b>Certificación Plena (pág. 36):</b> Formato 1 (Declaración Constructor) + Formato 2 (Infraestructura Soporte, OEC ONAC) + Formato 3 (Red TDT, OEC ONAC) + Formato 4 (Productos) + Informe de <b>Site Survey</b> (plano + mediciones TDT, pág. 37).<br>• <b>Firmas (pág. 37):</b> Infraestructura soporte por Ing. Electrónico, de Telecomunicaciones o Eléctrico/Electricista; Red TDT por Ing. Electrónico o de Telecomunicaciones.<br>• <b>Vigencia Res. 7930/2025 (pág. 38):</b> rige desde el <b>1 de julio de 2026</b>.',
+            links: [
+                { label: '📄 Ver Págs. 36–38 en PDF 7930/2025', url: '/resolucion-crc-7930-de-2025.pdf#page=36' },
+                { label: '📄 Ver Formatos 1–4 en PDF 6771/2022', url: '/resolucion-crc-6771-de-2022.pdf#page=22' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
             sugerencias: ['¿Qué dimensiones exige el Gabinete de Piso?', '¿Cuáles son las fórmulas de tuberías RITEL?']
         }
     ];

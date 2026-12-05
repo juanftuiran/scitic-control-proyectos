@@ -325,7 +325,12 @@
         if (!Array.isArray(links) || !links.length) return '';
         return `
             <div class="scitic-chat-links">
-                ${links.map(l => `<a href="${escapeHtml(l.url)}" class="scitic-chat-link-pill">${escapeHtml(l.label)} →</a>`).join('')}
+                ${links.map(l => {
+                    const url = String(l.url || '');
+                    const openNewTab = url.includes('.pdf') || url.startsWith('http');
+                    const extra = openNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    return `<a href="${escapeHtml(url)}" class="scitic-chat-link-pill"${extra}>${escapeHtml(l.label)} →</a>`;
+                }).join('')}
             </div>
         `;
     }
@@ -388,10 +393,15 @@
                 }
             });
 
+            const sourceHtml = top.fuente
+                ? `<div class="scitic-chat-source">📘 ${escapeHtml(top.fuente)}</div>`
+                : '';
+
             const html = `
                 <span class="scitic-chat-badge">${escapeHtml(top.categoria)}</span>
                 <span class="scitic-chat-answer-title">${escapeHtml(top.titulo)}</span>
                 <div>${top.respuesta}</div>
+                ${sourceHtml}
                 ${formatLinksHtml(top.links)}
             `;
 
