@@ -1873,6 +1873,245 @@
                 { label: 'Abrir Calculadora de Tubos', url: '/herramientas/calculadora-tubos' }
             ],
             sugerencias: ['¿Cuál es la fórmula para calcular tuberías en RITEL?']
+        },
+
+        // =================================================================
+        // 11. GUÍAS PASO A PASO Y PREGUNTAS PRÁCTICAS AMPLIADAS (+32 entradas)
+        // =================================================================
+        {
+            id: 'app-como-usar-general',
+            categoria: 'Primeros Pasos y Roles',
+            titulo: '¿Cómo usar la plataforma SCITIC desde cero?',
+            preguntas: [
+                'como usar la app',
+                'como uso la aplicacion scitic',
+                'empezar a usar el sistema',
+                'que hace esta plataforma'
+            ],
+            keywords: 'como usar app aplicacion plataforma sistema scitic modulos inicio guia general',
+            respuesta: '1) Inicia sesión con tu usuario y clave en <code>/</code>.<br>2) En el <b>Selector de Módulos</b> elige:<br>• <b>Horas:</b> registrar tu jornada diaria o novedades.<br>• <b>Gastos:</b> reportar viáticos y liquidar pagos.<br>• <b>Herramientas:</b> calculadoras RITEL (Tubos, TDT Coaxial, Fibra Óptica) y Registro de Obra TDT.<br>• <b>Sitios de Interés:</b> normas PDF oficiales y catálogos.<br>• <b>Centro de Ayuda:</b> manuales completos paso a paso.',
+            links: [
+                { label: 'Ver Guía Primeros Pasos', url: '/help/primeros-pasos' },
+                { label: 'Ir al Selector de Módulos', url: '/' }
+            ],
+            sugerencias: ['¿Qué herramientas de ingeniería tiene SCITIC?', '¿Cómo registrar horas paso a paso?']
+        },
+        {
+            id: 'app-herramientas-resumen',
+            categoria: 'Primeros Pasos y Roles',
+            titulo: '¿Qué herramientas de ingeniería tiene SCITIC y para qué sirve cada una?',
+            preguntas: [
+                'que herramientas tiene scitic',
+                'cuales calculadoras hay disponibles',
+                'para que sirve cada herramienta'
+            ],
+            keywords: 'herramientas calculadoras tubos ritel tdt coaxial fibra optica informes obra',
+            respuesta: 'En <code>/herramientas</code> tienes 4 herramientas especializadas:<br>1) <b>Calculadora de Tubos RITEL:</b> calcula tubos y bandejas para torres (estándar/atípica) y parcelaciones.<br>2) <b>Pérdidas TDT Coaxial:</b> verifica niveles <code>47–70 dBµV</code> en edificios.<br>3) <b>Pérdidas Fibra Óptica:</b> calcula potencia <code>dBm</code> en urbanizaciones con Cajas NAP.<br>4) <b>Registro de Obra TDT:</b> bitácora real instalada en obra con clonación de pisos.',
+            links: [
+                { label: 'Abrir Herramientas', url: '/herramientas' },
+                { label: 'Ver Centro de Ayuda', url: '/help' }
+            ],
+            sugerencias: ['¿Cómo calcular pérdidas de Fibra Óptica paso a paso?', '¿Cómo calcular tubos RITEL paso a paso?']
+        },
+        {
+            id: 'fibra-como-calcular',
+            categoria: 'Pérdidas Fibra Óptica',
+            titulo: '¿Cómo calcular pérdidas de Fibra Óptica paso a paso?',
+            preguntas: [
+                'como calculo perdidas de fibra',
+                'como calcular perdidas en fibra optica',
+                'como usar la calculadora de fibra optica',
+                'como hago un diseno de fibra optica para casas'
+            ],
+            keywords: 'como calcular perdidas fibra optica calculadora urbanizaciones pasos tx nap drop dbm',
+            respuesta: 'Para calcular pérdidas de fibra óptica en <code>/herramientas/loss-fiber-app</code>:<br>1) Crea un proyecto nuevo y verifica el rango del Micro-Nodo (<code>-15 a +4 dBm</code>) y <code>1550 nm</code>.<br>2) En el <b>Sector / Transmisor</b> pon la <b>Potencia Tx (dBm)</b> y el <b>Splitter de Cabecera</b> (ej. <code>1x4</code>).<br>3) En la tabla <b>Cajas NAP</b> agrega cada caja con su distancia troncal (m), <b>Splitter NAP</b> (ej. <code>1x8</code>), secuencia de casas (ej. <code>1-8</code>) y distancias <b>Drop Mín/Máx</b>.<br>4) Pulsa <b>Calcular Todo</b> y verifica que todas las casas queden en verde (<b>CONFORME</b>).',
+            links: [
+                { label: 'Abrir Calculadora Fibra Óptica', url: '/herramientas/loss-fiber-app' },
+                { label: 'Ver guía completa de Fibra', url: '/help/loss-fiber-app' }
+            ],
+            sugerencias: ['¿Cuánto pierde cada splitter (1x4, 1x8, 1x16)?', '¿Qué hacer si una casa sale Fuera de Rango?']
+        },
+        {
+            id: 'fibra-perdida-splitters-valores',
+            categoria: 'Pérdidas Fibra Óptica',
+            titulo: '¿Cuántos dB pierde cada Splitter óptico (1x2, 1x4, 1x8, 1x16)?',
+            preguntas: [
+                'cuanto pierde un splitter 1x4 1x8 1x16 en fibra',
+                'atenuacion de splitters opticos plc'
+            ],
+            keywords: 'splitter plc 1x2 1x4 1x8 1x16 perdida db atenuacion fibra optica',
+            respuesta: 'Valores típicos de inserción óptica en splitters PLC:<br>• <b>1x2:</b> ~<code>3.5 a 3.8 dB</code><br>• <b>1x4:</b> ~<code>7.0 a 7.4 dB</code><br>• <b>1x8:</b> ~<code>10.5 a 10.8 dB</code><br>• <b>1x16:</b> ~<code>13.8 a 14.2 dB</code><br>Por ejemplo, un splitter 1x4 en cabecera + un 1x8 en NAP suman ≈ <code>17.8 dB</code> antes de contar cable, fusiones y conectores.',
+            links: [
+                { label: 'Abrir Calculadora Fibra Óptica', url: '/herramientas/loss-fiber-app' },
+                { label: 'Ver detalles en Guía Fibra', url: '/help/loss-fiber-app' }
+            ],
+            sugerencias: ['¿Qué es Potencia Rx (dBm)?', '¿Qué es Desbalance en Fibra?']
+        },
+        {
+            id: 'fibra-exportar-y-duplicar',
+            categoria: 'Pérdidas Fibra Óptica',
+            titulo: '¿Cómo duplicar un sector y exportar el cálculo de Fibra a Excel o PDF?',
+            preguntas: [
+                'como duplico un sector en fibra optica',
+                'como exporto perdidas de fibra a excel o pdf'
+            ],
+            keywords: 'duplicar sector clonar exportar excel pdf fibra optica',
+            respuesta: 'En la barra de sectores puedes pulsar el botón de <b>Duplicar Sector</b> para copiar toda la configuración de NAPs a una manzana o transmisor nuevo. Cuando termines de calcular, usa los botones superiores <b>Excel</b> o <b>PDF</b> para descargar el informe completo casa por casa y el resumen global.',
+            links: [{ label: 'Abrir Calculadora Fibra Óptica', url: '/herramientas/loss-fiber-app' }],
+            sugerencias: ['¿Cómo calcular pérdidas de Fibra Óptica paso a paso?']
+        },
+        {
+            id: 'tdt-como-calcular',
+            categoria: 'Pérdidas TDT Coaxial',
+            titulo: '¿Cómo calcular pérdidas TDT Coaxial paso a paso?',
+            preguntas: [
+                'como calculo perdidas tdt',
+                'como calcular perdidas coaxial',
+                'como usar la calculadora de perdidas tdt'
+            ],
+            keywords: 'como calcular perdidas tdt coaxial calculadora pasos cabecera rg11 rg6 derivadores',
+            respuesta: 'Para calcular pérdidas TDT en <code>/herramientas/loss-gen-app</code>:<br>1) Define el <b>Nivel de Salida (dBµV)</b> de cabecera (ej. <code>112 dBµV</code>), cable troncal (<code>RG-11</code>) y distribución (<code>RG-6</code>).<br>2) Indica N° Pisos, Aptos/Piso, Tomas/Apto y Pisos por Cadena.<br>3) En <b>Config. Pisos</b> asigna derivadores más altos arriba (ej. <code>24 dB</code>) y más bajos abajo (ej. <code>12 dB</code>).<br>4) Pulsa <b>Generar Tabla</b> y confirma que todas las tomas queden en verde entre <code>47 y 70 dBµV</code>.',
+            links: [
+                { label: 'Abrir Calculadora TDT Coaxial', url: '/herramientas/loss-gen-app' },
+                { label: 'Ver guía completa TDT', url: '/help/loss-gen-app' }
+            ],
+            sugerencias: ['¿Qué derivadores usar por piso?', 'Pisos altos superan 70 dBµV, ¿qué hago?']
+        },
+        {
+            id: 'tdt-guia-derivadores-pisos',
+            categoria: 'Pérdidas TDT Coaxial',
+            titulo: '¿Qué valores de Derivador (dB) se recomiendan de arriba hacia abajo?',
+            preguntas: [
+                'que derivadores pongo por piso',
+                'como escoger derivador 24 20 16 12 db',
+                'derivador terminal vs de paso'
+            ],
+            keywords: 'derivadores 24 20 16 12 10 db escalonamiento pisos terminal paso',
+            respuesta: 'La regla práctica para equilibrar una bajante descendente es usar <b>mayor atenuación arriba</b> (donde la señal llega muy fuerte) e ir bajando:<br>• <b>Pisos altos (cerca a SETS):</b> <code>24 dB</code> o <code>20 dB</code>.<br>• <b>Pisos intermedios:</b> <code>16 dB</code>.<br>• <b>Pisos bajos:</b> <code>12 dB</code> o <code>10 dB</code>.<br>En el último piso de la cadena pon <code>Paso = 0 dB</code> (terminal con carga 75Ω si aplica).',
+            links: [
+                { label: 'Abrir Calculadora TDT Coaxial', url: '/herramientas/loss-gen-app' },
+                { label: 'Ver detalles en Guía TDT', url: '/help/loss-gen-app' }
+            ],
+            sugerencias: ['Pisos bajos caen debajo de 47 dBµV, ¿qué hago?']
+        },
+        {
+            id: 'tubos-como-calcular',
+            categoria: 'Calculadora de Tubos RITEL',
+            titulo: '¿Cómo calcular tubos y bandejas RITEL paso a paso?',
+            preguntas: [
+                'como calculo tubos ritel',
+                'como calcular cantidad de tubos',
+                'como usar la calculadora de tubos'
+            ],
+            keywords: 'como calcular tubos bandejas ritel calculadora pasos estandar atipica parcelaciones',
+            respuesta: 'En <code>/herramientas/calculadora-tubos</code>:<br>1) Elige <b>Edificios / Torres</b> (Estándar o Atípica) o <b>Parcelaciones (SETU)</b>.<br>2) Ingresa los pisos (en Atípica de arriba hacia abajo: <code>15-10, 8, 5-1, S1</code>), el piso del SETI y los Aptos/Piso.<br>3) Pulsa <b>Generar Infraestructura</b>.<br>4) Ajusta Material (<code>SCH40/PVC/EMT</code>), Diámetro o Curvas >60°, o cambia a <b>Vista Bandeja</b>. La columna <b>Físicos</b> te da el total real de tubos a instalar.',
+            links: [
+                { label: 'Abrir Calculadora de Tubos', url: '/herramientas/calculadora-tubos' },
+                { label: 'Ver guía completa de Tubos', url: '/help/calculadora-tubos' }
+            ],
+            sugerencias: ['¿Cómo escribir la secuencia en Torre Atípica?', '¿Qué es PAU Acumulado (SETI/SETS)?']
+        },
+        {
+            id: 'obra-como-empezar',
+            categoria: 'Registro de Obra TDT',
+            titulo: '¿Cómo empezar y llevar el control de avance en Registro de Obra TDT?',
+            preguntas: [
+                'como llevo el avance de obra tdt',
+                'como empiezo un registro de instalacion tdt',
+                'como ver porcentaje de avance de obra'
+            ],
+            keywords: 'como empezar registro obra tdt avance porcentaje configuracion sets dispersion interior informe',
+            respuesta: 'En <code>/herramientas/informes-obra</code>:<br>1) Llena <b>Configuración</b> (proyecto, torre, pisos, sufijos <code>01, 02...</code> y espacios).<br>2) Registra cabecera y bajante en <b>SETS & Vertical</b>.<br>3) Llena un piso tipo en <b>Dispersión</b> y <b>Red Interior</b> y usa <b>Clonar a Rango de Pisos</b> (desmarcando <i>Estado</i> si aún no están instalados).<br>4) Conforme instalas en obra cambia a <i>Instalado</i> (o <i>No Aplica</i> si no existe) y revisa los totales en <b>Informe</b>.',
+            links: [
+                { label: 'Abrir Registro de Obra TDT', url: '/herramientas/informes-obra' },
+                { label: 'Ver guía completa Obra TDT', url: '/help/informes-obra' }
+            ],
+            sugerencias: ['¿Cómo clonar un piso sin cambiar el Estado?', '¿Para qué sirve el estado "No Aplica"?']
+        },
+        {
+            id: 'horas-resumen-y-extras',
+            categoria: 'Módulo de Horas',
+            titulo: '¿Cómo ver el resumen mensual de horas por trabajador o proyecto?',
+            preguntas: [
+                'como veo cuantas horas llevo este mes',
+                'total de horas por trabajador o proyecto',
+                'como filtro las horas de un mes'
+            ],
+            keywords: 'resumen mensual total horas trabajador proyecto filtros graficos',
+            respuesta: 'En <code>/horas</code>, usa los filtros superiores para seleccionar el <b>Mes</b> y el <b>Trabajador</b> (o <b>Proyecto</b>). Automáticamente las tarjetas resumen superiores y los gráficos muestran el total de horas acumuladas de ese filtro, y puedes descargarlo con <b>Exportar Excel</b>.',
+            links: [
+                { label: 'Abrir Módulo de Horas', url: '/horas' },
+                { label: 'Ver guía Módulo de Horas', url: '/help/horas' }
+            ],
+            sugerencias: ['¿Cómo ingreso horas con minutos (1:30)?']
+        },
+        {
+            id: 'ritel-site-survey-que-es',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué es el Informe de Site Survey y qué debe incluir en RITEL 2025?',
+            preguntas: [
+                'que es el site survey en ritel',
+                'que lleva el informe de site survey'
+            ],
+            keywords: 'site survey plano ubicacion geografica mediciones tdt azimut antena onac',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 36 y 37 (Numeral 6.4 e)',
+            respuesta: 'El <b>Informe de Site Survey</b> es requisito obligatorio para la certificación ONAC (<b>págs. 36–37</b>) y debe contener como mínimo:<br>1) <b>Plano de ubicación geográfica</b> del predio mostrando por dónde ingresan energía y telecomunicaciones.<br>2) <b>Mediciones reales de señal TDT en sitio</b> indicando nivel, <b>azimut</b> de origen y especificaciones de la antena/equipo usado.',
+            links: [
+                { label: '📄 Ver Pág. 37 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=37' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué documentos pide la certificación RITEL ONAC?']
+        },
+        {
+            id: 'ritel-garantia-posventa',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Cuánta garantía debe dar el constructor sobre la red TDT y la obra civil?',
+            preguntas: [
+                'cuanto tiempo de garantia tiene la red tdt',
+                'garantia posventa ritel constructor'
+            ],
+            keywords: 'garantia 6 meses tdt 1 año equipos activos posventa codigo civil constructor',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 12 y 33 (Numerales 2.1.9, 2.1.10 y 2.4.2 e)',
+            respuesta: '• <b>Red TDT:</b> el constructor debe brindar soporte sobre la calidad en las tomas durante mínimo <b>6 meses</b> desde la entrega del certificado de inspección (<b>pág. 12</b>).<br>• <b>Equipos activos:</b> garantía mínima de <b>1 año</b> con el proveedor (<b>pág. 33</b>).<br>• <b>Infraestructura soporte:</b> aplica garantía posventa de construcción (Art. 2060 Código Civil, <b>pág. 12</b>).',
+            links: [
+                { label: '📄 Ver Pág. 12 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=12' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué documentos debe entregar el constructor a la copropiedad?']
+        },
+        {
+            id: 'ritel-entrega-copropiedad',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué documentos y planos debe entregar el constructor a la copropiedad?',
+            preguntas: [
+                'que debe entregar el constructor a la administracion o copropiedad',
+                'planos y manuales ritel'
+            ],
+            keywords: 'entregar copropiedad administracion planos fisico digital manuales garantias certificado inspeccion',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 12, 13, 32 y 33 (Numerales 2.1.5, 2.1.17 y 2.4.2)',
+            respuesta: 'El constructor debe entregar en <b>medio físico y digital</b> (<b>págs. 12–13 y 32–33</b>):<br>• Diseños completos de infraestructura soporte y red TDT con nomenclatura RITEL.<br>• Esquema de topología, planos de cableado y estructura de marcación.<br>• Certificados de inspección (Formatos 1–4) y manuales/garantías de todos los equipos activos.',
+            links: [
+                { label: '📄 Ver Pág. 33 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=33' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué documentos pide la certificación RITEL ONAC?']
+        },
+        {
+            id: 'ritel-puerta-y-ventilacion-cuartos',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Cómo deben ser la puerta, cerradura y ventilación de los cuartos SETI/SETS/SETU?',
+            preguntas: [
+                'como debe ser la puerta del cuarto de telecomunicaciones',
+                'ventilacion de salones seti sets'
+            ],
+            keywords: 'puerta metalica 900x2000 persiana manija ventilacion ntc 5183 2 alas 750 mm',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 20 (Numeral 2.2.5, Gráfica 9)',
+            respuesta: 'Según la <b>pág. 20</b>:<br>• <b>Puerta:</b> lámina metálica cold rolled o equivalente, mín. <code>900 × 2000 mm</code>, apertura <b>hacia el exterior</b>, persiana inferior de ventilación y cerradura de manija integrada (en salones de 2000×1500 mm se permiten 2 alas de mín. 750 mm).<br>• <b>Ventilación:</b> natural o mecánica conforme a la norma <b>NTC 5183</b>.',
+            links: [
+                { label: '📄 Ver Pág. 20 (Gráfica 9) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=20' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué dimensiones tienen SETI, SETS y SETU?']
         }
     ];
 })(window);

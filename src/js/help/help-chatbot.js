@@ -34,10 +34,38 @@
         'en', 'a', 'al', 'del', 'por', 'para', 'con', 'sin', 'que', 'como',
         'cual', 'cuales', 'donde', 'cuando', 'es', 'son', 'se', 'me', 'mi',
         'mis', 'su', 'sus', 'si', 'no', 'hay', 'hago', 'puedo', 'sirve', 'tiene',
-        'tienen', 'debe', 'deben', 'lleva', 'llevan', 'ser', 'estar'
+        'tienen', 'debe', 'deben', 'lleva', 'llevan', 'ser', 'estar', 'uso',
+        'usar', 'quiero', 'necesito', 'dime', 'explica', 'explicame', 'saber',
+        'ver', 'cosa', 'cosas', 'tema', 'temas', 'hacer', 'hace'
+    ]);
+
+    const HOWTO_IDS = new Set([
+        'app-como-usar-general',
+        'app-herramientas-resumen',
+        'fibra-como-calcular',
+        'tdt-como-calcular',
+        'tubos-como-calcular',
+        'obra-como-empezar',
+        'horas-como-registrar',
+        'gastos-como-registrar',
+        'gastos-liquidar-comprobante',
+        'horas-exportar-excel',
+        'gastos-exportar-excel',
+        'cloud-save'
     ]);
 
     const SYNONYM_MAP = {
+        app: 'aplicacion plataforma scitic',
+        aplicacion: 'app plataforma scitic',
+        sistema: 'plataforma scitic',
+        programa: 'plataforma scitic',
+        fibra: 'fibra optica',
+        coaxial: 'tdt coaxial',
+        calculo: 'calcular calculadora',
+        calcular: 'calculo calculadora',
+        calcula: 'calcular calculadora',
+        perdida: 'perdidas atenuacion',
+        perdidas: 'perdida atenuacion',
         apto: 'pau apartamento',
         aptos: 'pau apartamentos',
         apartamento: 'pau apartamento',
@@ -215,10 +243,18 @@
             .trim();
     }
 
+    function stemSpanish(w) {
+        if (!w || w.length < 4) return w;
+        if (w.endsWith('es') && w.length > 5) return w.slice(0, -2);
+        if (w.endsWith('s') && w.length > 4) return w.slice(0, -1);
+        return w;
+    }
+
     function tokenize(text) {
         return normalizeText(text)
             .split(' ')
-            .filter(t => t && !STOPWORDS.has(t));
+            .filter(t => t && !STOPWORDS.has(t))
+            .map(stemSpanish);
     }
 
     function expandQueryWithSynonyms(rawNorm) {
@@ -297,7 +333,7 @@
         if (!norm) return [];
 
         const tokenCount = tokenize(norm).length;
-        const isFollowUp = lastMatchedItem && tokenCount <= 3 && /^(y |pero |cual|donde|como|medidas|pagina|ejemplo|requisitos|mas)/.test(norm);
+        const isFollowUp = lastMatchedItem && tokenCount <= 3 && /^(y |pero |y las|y los|y en|en que pagina|dame un ejemplo|mas detalles)/.test(norm);
         const queryToSearch = isFollowUp
             ? expandQueryWithSynonyms(norm + ' ' + normalizeText(lastMatchedItem.titulo))
             : expandQueryWithSynonyms(norm);
@@ -313,9 +349,22 @@
             results = fallbackSearch(queryToSearch);
         }
 
-        return results
-            .map(r => ({ item: kbMap.get(r.id), score: r.score }))
-            .filter(r => Boolean(r.item));
+        const isHowToIntent = /^(como |empezar|pasos para|guia para)/.test(norm);
+
+        const mapped = results
+            .map(r => {
+                const item = kbMap.get(r.id);
+                if (!item) return null;
+                let score = r.score;
+                if (isHowToIntent && HOWTO_IDS.has(item.id)) {
+                    score *= 1.85;
+                }
+                return { item, score };
+            })
+            .filter(Boolean);
+
+        mapped.sort((a, b) => b.score - a.score);
+        return mapped;
     }
 
     function detectSmallTalk(norm) {
