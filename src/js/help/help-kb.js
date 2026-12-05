@@ -1431,14 +1431,16 @@
         {
             id: 'ritel-que-es-pau-caja',
             categoria: 'Norma RITEL 2025',
-            titulo: '¿Qué es un PAU y qué dimensiones exige la Caja de PAU?',
+            titulo: '¿Qué es un PAU / Caja de PAU y qué dimensiones exige?',
             preguntas: [
                 'que es un pau',
+                'que es pau',
+                'que es una caja pau',
                 'que es un pau y caja de pau',
                 'medidas minimas de la caja de pau',
                 'a que altura se instala la caja de pau'
             ],
-            keywords: 'pau caja punto acceso usuario medidas 300x300x60 300x500x60 altura 200 2300 mm tomacorriente 500 mm 100 m2',
+            keywords: 'pau caja pau punto acceso usuario que es medidas dimensiones 300x300x60 300x500x60 altura 200 2300 mm tomacorriente 500 mm 100 m2',
             fuente: 'Res. CRC 7930 de 2025 • Págs. 9, 25 y 26 (Numeral 2.2.9)',
             respuesta: 'El <b>PAU (Punto de Acceso al Usuario)</b> es la caja dentro de cada vivienda (o local/administración) donde entra la red del edificio y se reparte hacia las tomas internas.<br>• <b>Medidas mínimas:</b> <code>300 × 300 × 60 mm</code> (alto × ancho × profundo), o <code>300 × 500 × 60 mm</code> si lleva tomacorriente doble en su interior.<br>• <b>Altura:</b> entre <code>200 mm</code> y <code>2300 mm</code> del suelo.<br>• <b>Energía:</b> tomacorriente doble a máximo <code>500 mm</code> de distancia. En uso mixto sin divisiones: 1 caja PAU por cada <code>100 m²</code> o fracción.',
             links: [
