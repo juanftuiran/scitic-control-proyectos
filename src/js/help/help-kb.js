@@ -1598,6 +1598,281 @@
                 { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
             ],
             sugerencias: ['¿Qué dimensiones exige el Gabinete de Piso?', '¿Cuáles son las fórmulas de tuberías RITEL?']
+        },
+        {
+            id: 'ritel-ubicacion-seti-y-pisos',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿En qué piso debe ubicarse el cuarto SETI o SETU?',
+            preguntas: [
+                'donde va el cuarto seti en un edificio',
+                'en que piso se ubica el seti o setu',
+                'puedo poner el seti en el sotano'
+            ],
+            keywords: 'ubicacion seti setu piso nivel descarga sotano primer piso viviendas',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 19 (Numeral 2.2.5)',
+            respuesta: 'Según la norma (<b>pág. 19</b>), en edificios de viviendas el <b>SETI o SETU</b> debe ubicarse en una de estas 3 opciones:<br>1) El piso donde empiezan las viviendas.<br>2) El nivel de descarga (acceso principal).<br>3) El piso inmediatamente contiguo (arriba o abajo, por ejemplo Sótano 1) a cualquiera de las dos opciones anteriores.',
+            links: [
+                { label: '📄 Ver Pág. 19 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=19' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué dimensiones tienen SETI, SETS y SETU?', '¿Qué es Tramo Extra SETI en la calculadora?']
+        },
+        {
+            id: 'ritel-edificios-altos-y-compartir-gabinete',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué exige RITEL en edificios de más de 20 pisos o con menos de 4 aptos por piso?',
+            preguntas: [
+                'gabinete de piso en edificios de mas de 20 pisos',
+                'pueden varios pisos compartir un mismo gabinete de piso',
+                'cuantas viviendas puede atender un gabinete'
+            ],
+            keywords: '20 pisos 550x2000x200 compartir gabinete menos 4 viviendas adyacentes',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 24 (Numeral 2.2.7)',
+            respuesta: '• <b>Más de 20 pisos:</b> debe instalarse al menos un gabinete de mínimo <code>550 × 2000 × 200 mm</code> garantizando que la distancia al SETI y SETS no supere 20 pisos.<br>• <b>Compartir gabinete:</b> en edificios con menos de 4 viviendas por nivel, un mismo gabinete puede atender hasta <code>4 viviendas</code> ubicadas en pisos adyacentes.',
+            links: [
+                { label: '📄 Ver Pág. 24 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=24' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué dimensiones exige un gabinete de piso para 8 PAUs?']
+        },
+        {
+            id: 'ritel-anden-angosto-camara',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué pasa si el andén mide menos de 60 cm y no cabe la Cámara de Entrada?',
+            preguntas: [
+                'el anden es menor a 600 mm para la camara de entrada',
+                'camara de entrada en anden angosto'
+            ],
+            keywords: 'anden angosto menor 600 mm camara entrada ancho del anden',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 14 y 17 (Numerales 2.2.1 y 2.2.3)',
+            respuesta: 'Cuando el ancho del andén o paso peatonal sea menor a <code>600 mm</code>, la norma autoriza que la cámara de entrada o de enlace se construya exactamente del <b>ancho disponible del andén</b> (<b>págs. 14 y 17</b>).',
+            links: [
+                { label: '📄 Ver Pág. 14 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=14' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Cuáles son las medidas normales de la Cámara de Entrada?']
+        },
+        {
+            id: 'ritel-sujecion-cables-y-guias',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Cada cuánto se sujetan los cables verticales y qué pasa con las guías de halado?',
+            preguntas: [
+                'cada cuanto se amarran o sujetan los cables verticales',
+                'es obligatorio dejar guia o sonda en los tubos',
+                'quien repone el cordon de halado'
+            ],
+            keywords: 'sujecion cables 3 metros 6 metros guia halado sonda cordon constructor operador',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 12, 21, 24, 26 y 35',
+            respuesta: '• <b>Sujeción vertical:</b> en canalización de distribución y dispersión se debe permitir sujetar cables mínimo cada <code>3 metros</code> (<b>págs. 21 y 24</b>); en red interna de usuario cada <code>6 metros</code> (<b>pág. 26</b>).<br>• <b>Guía de halado:</b> el constructor debe dejar una guía resistente libre de obstrucciones (<b>pág. 12</b>), y el operador que la use debe reponerla e identificarla (<b>pág. 35</b>).',
+            links: [
+                { label: '📄 Ver Pág. 21 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=21' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Cuántos proveedores caben según RITEL?']
+        },
+        {
+            id: 'ritel-proveedores-y-responsabilidades',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Cuántos operadores caben en el edificio y quién instala Internet vs. TDT?',
+            preguntas: [
+                'cuantos operadores o proveedores caben en ritel',
+                'quien instala la fibra optica y quien instala la tdt',
+                'que instala el constructor y que el operador'
+            ],
+            keywords: '6 proveedores 3 proveedores concurrentes constructor operador prst tdt internet',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 9–10 y 34 (Numeral 3.2.3)',
+            respuesta: '• <b>Capacidad garantizada (pág. 34):</b> la infraestructura soporta hasta <b>6 proveedores concurrentes</b> en toda la copropiedad y <b>3 proveedores concurrentes</b> por cada vivienda.<br>• <b>Responsabilidad (págs. 9–10):</b> el <b>constructor</b> diseña, construye y deja funcionando toda la obra civil + toda la red de <b>TDT</b>; cada <b>operador (PRST)</b> instala sus propios cables/equipos de Internet y TV paga.',
+            links: [
+                { label: '📄 Ver Pág. 34 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=34' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué pasa si un edificio no tiene certificación RITEL?']
+        },
+        {
+            id: 'ritel-sin-certificado-y-parcial',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué pasa si un edificio no tiene Certificado RITEL o falta terminar zonas comunes?',
+            preguntas: [
+                'que pasa si no tengo certificado ritel',
+                'pueden instalar internet sin certificacion ritel',
+                'que es la certificacion parcial de unidad habitacional'
+            ],
+            keywords: 'sin certificado ritel sic reporte sancion certificacion parcial 2 años zonas comunes',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 37 (Numeral 6.4)',
+            respuesta: '• <b>Sin certificado (pág. 37):</b> ningún operador puede instalar servicios de telecomunicaciones y debe reportar el inmueble a la <b>Superintendencia de Industria y Comercio (SIC)</b>.<br>• <b>Certificación parcial:</b> si los apartamentos están terminados pero faltan zonas comunes, el OEC puede emitir certificación parcial por vivienda para que el operador instale, dando máximo <code>2 años</code> al constructor para completar la certificación plena.',
+            links: [
+                { label: '📄 Ver Pág. 37 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=37' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué documentos pide la certificación RITEL ONAC?']
+        },
+        {
+            id: 'ritel-fuera-cobertura-tdt',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué pasa si el proyecto está en una zona sin cobertura de TDT?',
+            preguntas: [
+                'no hay senal tdt en mi municipio',
+                'que hago si estoy fuera de cobertura tdt',
+                'exencion tdt mintic'
+            ],
+            keywords: 'fuera cobertura tdt mintic exento exime certificado consulta',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 12 y 32 (Numerales 2.1.14 y 2.4.1.4)',
+            respuesta: 'El constructor debe consultar formalmente al <b>MinTIC</b> sobre la cobertura TDT del municipio (<b>pág. 12</b>). Si el MinTIC certifica por escrito que la zona está fuera de cobertura, el constructor queda <b>eximido</b> de suministrar e instalar la red consumible de TDT (<b>pág. 32</b>).',
+            links: [
+                { label: '📄 Ver Pág. 32 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=32' },
+                { label: 'Consultar Mapa TDT en Sitios', url: '/sitios' }
+            ],
+            sugerencias: ['¿Qué exige RITEL para la red de TDT?']
+        },
+        {
+            id: 'ritel-tablero-electrico-y-tierra',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué requisitos eléctricos, tablero y puesta a tierra exige RITEL?',
+            preguntas: [
+                'requisitos electricos de ritel',
+                'como debe ser el tablero electrico de telecomunicaciones',
+                'donde va conectado el tablero de telecomunicaciones'
+            ],
+            keywords: 'tablero electrico retie 120 vac 10 ka diferencial 30 ma 30% ampliacion puesta a tierra mastil',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 28, 29 y 31 (Numerales 2.3 y 2.4.1.1)',
+            respuesta: '• <b>Alimentación independiente (pág. 28):</b> desde tablero de servicios generales/zonas comunes (medidor común), sin compartir cargas.<br>• <b>Tablero (pág. 29):</b> con <code>30%</code> de espacio para ampliación, interruptor general <code>120 Vac / 60 Hz / ≥10 kA</code>, diferencial <code>30 mA</code> selectivo y barraje de tierra.<br>• <b>Mástiles de antena (pág. 31):</b> aterrizados al sistema de puesta a tierra por el camino más corto (RETIE).',
+            links: [
+                { label: '📄 Ver Pág. 29 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=29' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Cuántos tomacorrientes llevan SETI, SETS y SETU?']
+        },
+        {
+            id: 'ritel-espacio-habitacional-definicion',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Qué cuenta como "Espacio Habitacional" para calcular tomas en un apartamento?',
+            preguntas: [
+                'que es un espacio habitacional en ritel',
+                'la cocina o el baño cuentan como espacio habitacional',
+                'sala comedor y cocina abierta cuentan como uno o dos espacios'
+            ],
+            keywords: 'espacio habitacional integrado cocina baño balcon muro bajo 1.10 metros',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 8 (Numeral 1.4 Definiciones)',
+            respuesta: 'Son <b>espacios habitacionales</b> las alcobas, estudio, cocina y sala-comedor; se <b>excluyen baños y balcones</b> (<b>pág. 8</b>). Si una cocina y sala-comedor solo están separadas por un muro bajo de máximo <code>1,10 m</code> de alto sin limitar visibilidad, cuentan como un <b>espacio habitacional integrado</b>.',
+            links: [
+                { label: '📄 Ver Pág. 8 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=8' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Cuántas tomas TDT lleva un apartamento?']
+        },
+        {
+            id: 'ritel-radios-curvatura-resumen',
+            categoria: 'Norma RITEL 2025',
+            titulo: 'Resumen rápido de Radios de Curvatura mínimos en tubos y bandejas RITEL',
+            preguntas: [
+                'cual es el radio minimo de curvatura de tubos en ritel',
+                'radio de curvatura en bandejas portacables y canalizacion externa'
+            ],
+            keywords: 'radio curvatura minimo 500 mm 85 mm tubos bandejas externa distribucion dispersion',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 17, 18, 23, 25 y 27',
+            respuesta: '• <b>Canalización externa (tubos ≥3", pág. 17):</b> radio interior mínimo <code>500 mm</code>.<br>• <b>Enlace superior, distribución, dispersión, interna y bandejas (págs. 18, 23, 25, 27):</b> radio interior mínimo <code>85 mm</code> sin deformación en la parte cóncava.',
+            links: [
+                { label: '📄 Ver Pág. 23 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=23' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Por qué penalizan las curvas mayores a 60°?']
+        },
+        {
+            id: 'ritel-buitron-acceso-y-materiales',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Cómo debe construirse el buitrón vertical de telecomunicaciones?',
+            preguntas: [
+                'como debe ser el buitron en ritel',
+                'materiales del buitron y puertas de inspeccion por piso'
+            ],
+            keywords: 'buitron mamposteria bloque superboard yeso nsr10 fuego acceso inspeccion piso',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 22 (Numeral 2.2.6.1, Gráfica 11)',
+            respuesta: 'El buitrón debe proteger las tuberías contra impactos y fuego (bloque, ladrillo o panel liviano como superboard/yeso con refuerzo NSR-10 cuando aplique) y debe garantizar <b>acceso para inspección y reparación en cada nivel del edificio</b> (<b>pág. 22</b>).',
+            links: [
+                { label: '📄 Ver Pág. 22 (Gráfica 11) en PDF', url: '/resolucion-crc-7930-de-2025.pdf#page=22' },
+                { label: 'Ver detalles en Guía RITEL', url: '/help/guia-ritel' }
+            ],
+            sugerencias: ['¿Qué es un Gabinete de Piso?']
+        },
+        {
+            id: 'tdt-impedancia-75-ohm',
+            categoria: 'Pérdidas TDT Coaxial',
+            titulo: '¿Por qué todo en TDT (cable, conectores, cargas) debe ser de 75 ohmios (75 Ω)?',
+            preguntas: [
+                'que significa 75 ohmios en tdt',
+                'por que las tomas y cargas son de 75 ohm'
+            ],
+            keywords: '75 ohmios ohm impedancia conector f carga terminal rebote señal',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 32 (Numeral 2.4.1.4)',
+            respuesta: 'Los televisores y antenas TDT trabajan a <b>75 Ω (ohmios)</b>. Usar cables, conectores tipo F (IEC 61169-24, <b>pág. 32</b>) y cargas terminales de 75 Ω evita que la señal rebote por desadaptación y cause pixelación o pérdida de canales.',
+            links: [
+                { label: '📄 Ver Pág. 32 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=32' },
+                { label: 'Ver Glosario Completo', url: '/help/glosario' }
+            ],
+            sugerencias: ['¿Para qué sirve la Carga Terminal de 75Ω?']
+        },
+        {
+            id: 'tdt-central-vs-amplificador',
+            categoria: 'Pérdidas TDT Coaxial',
+            titulo: '¿Qué diferencia hay entre una Central Selectiva Programable y un Amplificador de Línea?',
+            preguntas: [
+                'diferencia central programable y amplificador de linea',
+                'para que sirve la central selectiva en sets'
+            ],
+            keywords: 'central selectiva programable amplificador linea sets cabecera canales 14 51',
+            fuente: 'Res. CRC 7930 de 2025 • Pág. 30 (Numeral 2.4)',
+            respuesta: '• <b>Central Selectiva Programable (SETS):</b> filtra, ecualiza y amplifica únicamente los canales TDT deseados (14–51, excluyendo 52–69, <b>pág. 30</b>) entregando una señal limpia (ej. 110–115 dBµV) a toda la red.<br>• <b>Amplificador de Línea:</b> refuerza la señal a mitad de camino en torres muy altas cuando cae demasiado en los pisos bajos.',
+            links: [
+                { label: '📄 Ver Pág. 30 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=30' },
+                { label: 'Ver detalles en TDT Coaxial', url: '/help/loss-gen-app' }
+            ],
+            sugerencias: ['¿Cuál es el rango válido de señal TDT?']
+        },
+        {
+            id: 'fibra-pigtail-patchcord-acoplador',
+            categoria: 'Pérdidas Fibra Óptica',
+            titulo: '¿Qué son Pigtail, Patchcord y Acoplador (SC/APC) en fibra óptica?',
+            preguntas: [
+                'que es un pigtail patchcord y acoplador en fibra',
+                'que conector se usa en fibra optica tdt sc apc'
+            ],
+            keywords: 'pigtail patchcord acoplador sc apc verde odf nap fibra optica',
+            respuesta: '• <b>Pigtail:</b> tramo corto de fibra con conector en un solo extremo; el otro extremo se fusiona al cable troncal dentro del ODF o Caja NAP.<br>• <b>Patchcord:</b> cable con conector en ambos extremos para puentear equipos.<br>• <b>Acoplador SC/APC (verde):</b> pieza que une dos conectores con corte angular de 8° para evitar reflejos de señal de TV.',
+            links: [
+                { label: 'Ver Guía Fibra Óptica', url: '/help/loss-fiber-app' },
+                { label: 'Ver Glosario Completo', url: '/help/glosario' }
+            ],
+            sugerencias: ['¿Cuánto pierde una fusión vs un conector mecánico?']
+        },
+        {
+            id: 'fibra-monomodo-vs-multimodo',
+            categoria: 'Pérdidas Fibra Óptica',
+            titulo: '¿Por qué las redes TDT y FTTH usan fibra Monomodo (G.652 / G.657)?',
+            preguntas: [
+                'diferencia fibra monomodo y multimodo',
+                'que tipo de fibra es g657'
+            ],
+            keywords: 'fibra monomodo multimodo g652 g657 1550 nm urbanizaciones',
+            respuesta: 'En redes externas y urbanizaciones se usa fibra <b>Monomodo</b> porque permite recorrer cientos o miles de metros casi sin pérdida en <code>1550 nm</code>. El estándar <code>G.657</code> (usado en cables Drop) es además resistente a dobleces cerrados al entrar a las casas.',
+            links: [{ label: 'Ver Guía Fibra Óptica', url: '/help/loss-fiber-app' }],
+            sugerencias: ['¿Por qué se usa 1550 nm en fibra TDT?']
+        },
+        {
+            id: 'ritel-calculo-rapido-tubo-2pulg',
+            categoria: 'Norma RITEL 2025',
+            titulo: '¿Por qué RITEL limita el diámetro a máximo 2" en distribución y dispersión?',
+            preguntas: [
+                'puedo usar tubo de 3 pulgadas dentro del buitron',
+                'diametro maximo de tuberias de distribucion y dispersion'
+            ],
+            keywords: 'diametro maximo 2 pulgadas distribucion dispersion pared lisa 3 pulgadas externa',
+            fuente: 'Res. CRC 7930 de 2025 • Págs. 16, 22 y 25 (Numerales 2.2.2, 2.2.6.2 y 2.2.8.1)',
+            respuesta: 'Los tubos de <code>3"</code> o más se usan en la <b>canalización externa y de enlace inferior</b> (<b>pág. 16</b>). En cambio, en <b>distribución vertical y dispersión</b> (<b>págs. 22 y 25</b>), la norma fija un máximo de <code>2 pulgadas</code> de diámetro nominal y pared interior lisa.',
+            links: [
+                { label: '📄 Ver Pág. 22 en PDF RITEL', url: '/resolucion-crc-7930-de-2025.pdf#page=22' },
+                { label: 'Abrir Calculadora de Tubos', url: '/herramientas/calculadora-tubos' }
+            ],
+            sugerencias: ['¿Cuál es la fórmula para calcular tuberías en RITEL?']
         }
     ];
 })(window);

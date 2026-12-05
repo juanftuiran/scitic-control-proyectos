@@ -18,13 +18,69 @@
     let initialized = false;
     let currentContextSlug = null;
     let pendingReplyTimer = null;
+    let lastMatchedItem = null;
 
     const STOPWORDS = new Set([
         'de', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'y', 'o',
         'en', 'a', 'al', 'del', 'por', 'para', 'con', 'sin', 'que', 'como',
-        'cual', 'cuales', 'donde', 'cuando', 'que', 'es', 'son', 'se', 'me',
-        'mi', 'mis', 'su', 'sus', 'si', 'no', 'hay', 'hago', 'puedo', 'sirve'
+        'cual', 'cuales', 'donde', 'cuando', 'es', 'son', 'se', 'me', 'mi',
+        'mis', 'su', 'sus', 'si', 'no', 'hay', 'hago', 'puedo', 'sirve', 'tiene',
+        'tienen', 'debe', 'deben', 'lleva', 'llevan', 'ser', 'estar'
     ]);
+
+    const SYNONYM_MAP = {
+        apto: 'pau apartamento',
+        aptos: 'pau apartamentos',
+        apartamento: 'pau apartamento',
+        apartamentos: 'pau apartamentos',
+        vivienda: 'pau vivienda',
+        viviendas: 'pau viviendas',
+        armario: 'gabinete',
+        closet: 'gabinete',
+        rack: 'gabinete',
+        cuarto: 'salon seti sets',
+        sala: 'salon',
+        ducto: 'tubo tuberia',
+        ductos: 'tubos tuberia',
+        tubo: 'tubos tuberia',
+        tuberia: 'tubos tuberia',
+        buitron: 'buitron vertical distribucion',
+        tele: 'tdt tv toma',
+        televisor: 'tdt tv toma',
+        tv: 'tdt tv toma',
+        television: 'tdt tv toma',
+        enchufe: 'tomacorriente 15a 500mm',
+        corriente: 'tomacorriente electrica',
+        viatico: 'gastos viaticos',
+        viaticos: 'gastos viaticos',
+        almuerzo: 'gastos viaticos',
+        pasaje: 'gastos transporte',
+        reembolso: 'gastos liquidar',
+        plata: 'gastos liquidar saldo',
+        pagar: 'liquidar pago',
+        reloj: 'horas formato reloj',
+        minutos: 'horas formato reloj',
+        duplicar: 'clonar',
+        copiar: 'clonar',
+        citofono: 'citofonia prohibido',
+        portero: 'citofonia',
+        sancion: 'sin certificado sic',
+        multa: 'sin certificado sic',
+        anden: 'anden 600 camara',
+        acera: 'anden 600 camara',
+        sonda: 'guia halado',
+        cordon: 'guia halado',
+        medida: 'dimensiones medidas',
+        medidas: 'dimensiones medidas',
+        tamano: 'dimensiones medidas',
+        dimension: 'dimensiones medidas',
+        dimensiones: 'dimensiones medidas',
+        norma: 'ritel 7930',
+        reglamento: 'ritel 7930',
+        resolucion: 'ritel crc 7930',
+        breker: 'tablero electrico interruptor',
+        breaker: 'tablero electrico interruptor'
+    };
 
     function normalizeText(str) {
         return String(str || '')
@@ -42,7 +98,40 @@
             .filter(t => t && !STOPWORDS.has(t));
     }
 
-    function escapeHtml(str) {
+    function expandQueryWithSynonyms(rawNorm) {
+        const words = rawNorm.split(' ').filter(Boolean);
+        const expanded = [];
+        for (const w of words) {
+            expanded.push(w);
+            if (SYNONYM_MAP[w]) {
+                expanded.push(SYNONYM_MAP[w]);
+            }
+        }
+        return expanded.join(' ');
+    }
+
+    function detectSmallTalk(norm) {
+        if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|saludos|que tal)$/.test(norm)) {
+            const chips = MODULE_SUGGESTIONS[currentContextSlug] || window.SCITIC_HELP_CHAT_TOPICS || [];
+            return {
+                html: `¡Hola! 👋 ${getContextGreeting(currentContextSlug)}`,
+                chips
+            };
+        }
+        if (/^(gracias|muchas gracias|mil gracias|perfecto|excelente|genial|listo|vale|ok)$/.test(norm)) {
+            return {
+                html: '¡Con gusto! 😊 Si tienes otra duda sobre la plataforma, tablas o la norma RITEL 2025, escríbela cuando quieras.',
+                chips: (MODULE_SUGGESTIONS[currentContextSlug] || []).slice(0, 3)
+            };
+        }
+        if (/^(quien eres|que eres|que puedes hacer|como funcionas|ayuda)$/.test(norm)) {
+            return {
+                html: 'Soy el <b>Asistente Virtual SCITIC</b>. Respondo dudas sobre Horas, Gastos, Calculadoras (Tubos RITEL, TDT Coaxial, Fibra Óptica), Informes de Obra y la <b>Norma RITEL 2025 (Res. CRC 7930)</b> con sus dimensiones, fórmulas y páginas exactas del PDF.',
+                chips: window.SCITIC_HELP_CHAT_TOPICS || []
+            };
+        }
+        return null;
+    }
         return String(str || '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
@@ -72,8 +161,8 @@
                 tokenize: tokenize,
                 processTerm: term => normalizeText(term),
                 searchOptions: {
-                    boost: { titulo: 3.2, preguntasText: 2.8, keywords: 2.4, categoria: 1.5, respuesta: 1.0 },
-                    fuzzy: 0.25,
+                    boost: { titulo: 3.4, preguntasText: 3.0, keywords: 2.5, categoria: 1.5, respuesta: 1.0 },
+                    fuzzy: 0.3,
                     prefix: true,
                     combineWith: 'OR'
                 }
@@ -105,16 +194,22 @@
         const norm = normalizeText(rawQuery);
         if (!norm) return [];
 
+        // Si es pregunta corta de seguimiento, combinar con el último tema consultado
+        const tokenCount = tokenize(norm).length;
+        const isFollowUp = lastMatchedItem && tokenCount <= 3 && /^(y |pero |cual|donde|como|medidas|pagina|ejemplo|requisitos|mas)/.test(norm);
+        const queryToSearch = isFollowUp
+            ? expandQueryWithSynonyms(norm + ' ' + normalizeText(lastMatchedItem.titulo))
+            : expandQueryWithSynonyms(norm);
+
         let results = [];
         if (miniSearch) {
-            results = miniSearch.search(norm);
+            results = miniSearch.search(queryToSearch);
         } else {
-            results = fallbackSearch(norm);
+            results = fallbackSearch(queryToSearch);
         }
 
-        // Fallback secundario si MiniSearch no dio hits por términos cortos
         if (!results.length) {
-            results = fallbackSearch(norm);
+            results = fallbackSearch(queryToSearch);
         }
 
         return results
@@ -370,17 +465,25 @@
                 typingEl.parentNode.removeChild(typingEl);
             }
 
+            const smallTalk = detectSmallTalk(normalizeText(query));
+            if (smallTalk) {
+                appendBotHtml(smallTalk.html, smallTalk.chips);
+                return;
+            }
+
             const matches = searchKB(query);
             if (!matches.length) {
                 const topics = (window.SCITIC_HELP_CHAT_TOPICS || []).slice(0, 5);
                 appendBotHtml(
-                    `No encontré una coincidencia exacta para <b>"${escapeHtml(query)}"</b>. Intenta usar palabras clave más simples (ej. <i>horas</i>, <i>viáticos</i>, <i>PAU</i>, <i>70 dBµV</i>, <i>NAP</i>, <i>clonar</i>) o elige uno de estos temas:`,
+                    `No encontré una coincidencia exacta para <b>"${escapeHtml(query)}"</b>. Intenta usar palabras clave simples (ej. <i>caja PAU</i>, <i>gabinete 8 PAUs</i>, <i>horas</i>, <i>viáticos</i>, <i>70 dBµV</i>, <i>clonar</i>) o elige uno de estos temas:`,
                     topics
                 );
                 return;
             }
 
             const top = matches[0].item;
+            lastMatchedItem = top;
+            const second = matches[1];
             const related = matches.slice(1, 3).map(m => m.item);
             const suggestions = [];
 
@@ -397,11 +500,16 @@
                 ? `<div class="scitic-chat-source">📘 ${escapeHtml(top.fuente)}</div>`
                 : '';
 
+            const alsoHtml = (second && second.score >= matches[0].score * 0.72 && second.item.id !== top.id)
+                ? `<div class="scitic-chat-also"><b>📌 Relacionado:</b> ${escapeHtml(second.item.titulo)}</div>`
+                : '';
+
             const html = `
                 <span class="scitic-chat-badge">${escapeHtml(top.categoria)}</span>
                 <span class="scitic-chat-answer-title">${escapeHtml(top.titulo)}</span>
                 <div>${top.respuesta}</div>
                 ${sourceHtml}
+                ${alsoHtml}
                 ${formatLinksHtml(top.links)}
             `;
 

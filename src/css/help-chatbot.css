@@ -208,6 +208,12 @@
     font-weight: 700;
 }
 
+#sciticHelpChatPanel .scitic-chat-also {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+}
+
 .scitic-chat-links {
     display: flex;
     flex-wrap: wrap;
@@ -385,6 +391,10 @@ html[data-theme="light"] #sciticHelpChatPanel .scitic-chat-source {
     background: #e2e8f0;
     border-color: #cbd5e1;
     color: #0f172a;
+}
+
+html[data-theme="light"] #sciticHelpChatPanel .scitic-chat-also {
+    color: #334155;
 }
 
 html[data-theme="light"] #sciticHelpChatPanel .scitic-chat-link-pill {
