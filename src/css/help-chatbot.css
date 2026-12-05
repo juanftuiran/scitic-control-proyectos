@@ -438,6 +438,48 @@ html[data-theme="light"] #sciticHelpChatPanel .scitic-chat-input-bar input::plac
     color: #64748b;
 }
 
+.scitic-chat-status-dot.is-connecting {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+    animation: sciticPulseDot 0.9s infinite ease-in-out;
+}
+
+@keyframes sciticPulseDot {
+    0%, 100% { opacity: 0.45; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+.scitic-chat-connecting-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: auto 0;
+    padding: 24px 16px;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+html[data-theme="light"] #sciticHelpChatPanel .scitic-chat-connecting-box {
+    color: #334155;
+}
+
+.scitic-chat-spinner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid rgba(16, 185, 129, 0.22);
+    border-top-color: #10b981;
+    animation: sciticSpin 0.75s linear infinite;
+}
+
+@keyframes sciticSpin {
+    to { transform: rotate(360deg); }
+}
+
 /* Indicador de "pensando / escribiendo" */
 .scitic-chat-typing {
     display: inline-flex;
